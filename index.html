@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Андрей Фролов — AI Product Engineer</title>
-<meta name="description" content="Андрей Фролов — AI Product Engineer. 15 лет в IT, 7 лет Rails, полный цикл: агенты, RAG, evals, инфраструктура.">
+<title>Андрей Фролов — Senior Software Engineer / AI Product Engineer</title>
+<meta name="description" content="Андрей Фролов — Senior Software Engineer / AI Product Engineer. 15 лет в IT, 7 лет Rails, полный цикл: агенты, RAG, evals, инфраструктура.">
 <meta name="theme-color" content="#1B1D21">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Андрей Фролов — AI Product Engineer">
-<meta property="og:description" content="Портфолио в виде IDE: опыт, кейсы, пет-проекты и стек.">
+<meta property="og:title" content="Андрей Фролов — Senior Software Engineer / AI Product Engineer">
+<meta property="og:description" content="Ruby on Rails и Python. Как я автоматизировал работу двух магазинов, проектирую AI-ассистентов и проверяю код агентов.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1D21'/%3E%3Cpath d='M20 24l10 8-10 8' stroke='%2398C379' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 42h12' stroke='%23E5C07B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -414,6 +414,32 @@
     .m-foot-links span{color:var(--fun)}
     .win-title,.win-chip,.win-status{display:none}
   }
+  #tree button{width:100%;border:0;background:transparent;text-align:left;font-family:var(--mono)}
+  #tree .file.active{background:var(--editor);box-shadow:inset 2px 0 var(--kw);color:#fff}
+  #tree button:hover{background:rgba(255,255,255,.05)}
+  .me-role{line-height:1.45;white-space:normal}
+  .story{max-width:860px;overflow-wrap:anywhere}
+  .story section{margin:26px 0}
+  .story h2{color:var(--fun);font-size:19px;margin:0 0 7px}
+  .story section p{color:#d5dbe3;font-size:17px;line-height:1.65;margin:0}
+  .md-contacts .ct{min-width:0;overflow-wrap:anywhere}
+  .explorer{scrollbar-width:thin;scrollbar-color:#555d67 transparent}
+  .xp .yr b{white-space:normal}
+  .md-doc{overflow-wrap:anywhere}
+  .md-link{font-size:13px}
+  .me-status{flex-wrap:wrap}
+  .row{white-space:pre-wrap;overflow-wrap:anywhere}
+  .code:not(.md){min-width:0;width:100%}
+  @media(min-width:901px) and (max-width:1150px){
+    .main{grid-template-columns:270px minmax(0,1fr)}
+    .agent,.win-chip{display:none}
+  }
+  .explorer::-webkit-scrollbar{display:block;width:5px}
+  .explorer::-webkit-scrollbar-thumb{background:var(--line)}
+  @media(max-width:900px){
+    .m-foot-metrics{line-height:1.55}
+    .me::after{content:"15 лет в IT · 7 лет на Rails";display:block;margin-top:8px;font-size:14px;color:var(--ink)}
+  }
 </style>
 </head>
 <body>
@@ -421,11 +447,11 @@
 
   <header class="top">
     <div class="dots"><i></i><i></i><i></i></div>
-    <div class="win-title">andrey-frolov — ai product engineer</div>
+    <div class="win-title">andrey-frolov — senior software engineer / ai product engineer</div>
     <div class="win-right">
       <span class="win-chip">⌘K</span>
-      <span class="win-status"><span class="dot"></span>ready to work</span>
-      <a class="win-cta" href="#" id="writeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>написать</a>
+      <span class="win-status"><span class="dot"></span>открыт к предложениям</span>
+      <a class="win-cta" href="#связь/контакты.md" id="writeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>написать</a>
     </div>
   </header>
 
@@ -437,39 +463,25 @@
           <img class="me-avatar" src="avatar.jpg" alt="Андрей Фролов">
           <div class="me-id">
             <div class="me-name">Андрей Фролов</div>
-            <div class="me-role"><span class="ai-badge">AI</span> Product Engineer</div>
+            <div class="me-role">Senior Software Engineer /<br>AI Product Engineer</div>
           </div>
         </div>
-        <div class="me-sub">full-cycle · Rails · RAG · agents</div>
-        <div class="me-status"><span class="dot"></span>ready to work<span class="sep">·</span>remote</div>
+        <div class="me-sub">Ruby on Rails · Python · AI Agents · Fullstack</div>
+        <div class="me-status"><span class="dot"></span>удалённо · гибрид</div>
       </div>
       <div class="explorer">
         <div class="ex-h">проводник</div>
 
-        <div class="folder" data-toggle="fd-app"><span class="tw">▾</span>код</div>
-        <div class="children" id="fd-app">
-          <div class="file active" data-file="инженер.rb"><span class="dot" style="background:var(--kw)"></span>инженер.rb</div>
-        </div>
-
-        <div class="folder" data-toggle="fd-notes"><span class="tw">▾</span>заметки</div>
-        <div class="children" id="fd-notes">
-          <div class="file" data-file="заметки/опыт.md"><span class="dot" style="background:var(--cmt)"></span>опыт.md</div>
-          <div class="file" data-file="заметки/кейсы.md"><span class="dot" style="background:var(--cmt)"></span>кейсы.md</div>
-          <div class="file" data-file="заметки/пет-проекты.md"><span class="dot" style="background:var(--cmt)"></span>пет-проекты.md</div>
-          <div class="file" data-file="заметки/метрики.md"><span class="dot" style="background:var(--cmt)"></span>метрики.md</div>
-          <div class="file" data-file="заметки/стек.md"><span class="dot" style="background:var(--cmt)"></span>стек.md</div>
-          <div class="file" data-file="заметки/контакты.md"><span class="dot" style="background:var(--cmt)"></span>контакты.md</div>
-        </div>
-
+        <div id="tree"></div>
       </div>
 
       <div class="side-foot">
         <div class="foot-metrics">
-          <div><b>15</b> лет</div><div><b>6</b> компаний</div><div><b>1090</b> тестов</div>
+          <div><b>15</b> лет в IT</div><div><b>7</b> лет Rails</div><div><b>10 млн ₽</b> оборот двух магазинов в месяц</div>
         </div>
         <div class="foot-links">
-          <a href="https://app.soulance.ru" target="_blank" rel="noopener">app.soulance.ru <span>↗</span></a>
-          <a href="https://t.me/OTZYVO_BOT" target="_blank" rel="noopener">отзыво-бот <span>↗</span></a>
+          <a href="https://hh.ru/resume/5bdeed14ff022ddace0039ed1f474a324b7069" target="_blank" rel="noopener">резюме на HH <span>↗</span></a>
+          <a href="https://t.me/andrew_jahn" target="_blank" rel="noopener">Telegram <span>↗</span></a>
         </div>
       </div>
     </aside>
@@ -485,15 +497,15 @@
       <div class="agent-head"><span class="on">agent</span><span>terminal</span><span>output</span><span class="grow">andrey@run</span></div>
       <div class="agent-body">
         <div class="trace">
-          <div class="tl"><span class="p">$</span> andrey run --role "ai product engineer"</div>
+          <div class="tl"><span class="p">$</span> andrey profile --senior</div>
           <div class="tl"><span class="dim">→ tool:</span> read_profile</div>
           <div class="tl"><span class="ok">✓</span> 15 лет в IT · 7 лет Rails</div>
           <div class="tl"><span class="dim">→ tool:</span> scan_projects</div>
-          <div class="tl"><span class="ok">✓</span> 7 проектов · 3 в продакшене</div>
+          <div class="tl"><span class="ok">✓</span> 5 проектов · 3 разбора</div>
           <div class="tl"><span class="dim">→ tool:</span> load_ai_stack</div>
           <div class="tl"><span class="ok">✓</span> agents · rag · evals · mcp</div>
-          <div class="tl"><span class="dim">→ tool:</span> run_tests</div>
-          <div class="tl"><span class="ok">✓</span> 1090 passed · 0 failed</div>
+          <div class="tl"><span class="dim">→ tool:</span> read_business_case</div>
+          <div class="tl"><span class="ok">✓</span> 2 магазина · 1 менеджер</div>
           <div class="tl" id="openLine"><span class="dim">→ открыть:</span> <span class="file-ref" id="agentFile">код/инженер.rb</span></div>
         </div>
 
@@ -504,26 +516,25 @@
         </div>
 
         <div class="ready">
-          <div class="ready-main"><span class="dot"></span>ready to work</div>
-          <div class="ready-sub">open to offers · remote · senior</div>
+          <div class="ready-main"><span class="dot"></span>открыт к предложениям</div>
+          <div class="ready-sub">удалённо · гибрид</div>
         </div>
       </div>
     </aside>
 
     <div class="m-foot">
-      <div class="m-foot-metrics"><span><b>15</b> лет</span><span><b>6</b> компаний</span><span><b>1090</b> тестов</span></div>
+      <div class="m-foot-metrics"><span><b>15</b> лет в IT</span><span><b>7</b> лет Rails</span><span><b>10 млн ₽</b> оборот двух магазинов в месяц</span></div>
       <div class="m-foot-links">
-        <a href="https://app.soulance.ru" target="_blank" rel="noopener">app.soulance.ru <span>↗</span></a>
-        <a href="https://t.me/OTZYVO_BOT" target="_blank" rel="noopener">отзыво-бот <span>↗</span></a>
+        <a href="https://hh.ru/resume/5bdeed14ff022ddace0039ed1f474a324b7069" target="_blank" rel="noopener">резюме на HH <span>↗</span></a>
+        <a href="https://t.me/andrew_jahn" target="_blank" rel="noopener">Telegram <span>↗</span></a>
       </div>
     </div>
-
   </div>
 
   <footer class="status">
     <span class="br">⎇ main</span>
-    <span class="ok">✓ 1090 tests</span>
-    <span class="ok">● ready to work</span>
+    <span class="ok">Ruby on Rails · Python</span>
+    <span class="ok">● открыт к предложениям</span>
     <div class="right">
       <span id="statusLang">Ruby</span>
       <span id="statusLines">20 строк</span>
@@ -535,12 +546,25 @@
 </div>
 
 <script>
+// The explorer and mobile strip share the same ordered set of documents.
+function article(path, heading, intro, sections, next) {
+  const title = path.split('/').pop();
+  const md = `<article class="md-doc story">
+    <div class="md-meta">${path}</div>
+    <h1>${heading}</h1>
+    <p class="md-lead">${intro}</p>
+    ${sections.map(([label, text]) => `<section><h2>${label}</h2><p>${text}</p></section>`).join('\n')}
+    <a class="md-link" href="#${next}" data-open="${next}">${next} →</a>
+  </article>`;
+  return {title, path, lang:'Markdown', md};
+}
+
 const FILES = {
   'инженер.rb': {
     title:'инженер.rb', lang:'Ruby', path:'код/инженер.rb', hl:12,
     lines:[
       '<span class="kw">class</span> <span class="const">Engineer</span>',
-      '  <span class="const">STACK</span> <span class="punct">=</span> <span class="punct">%i[</span><span class="sym">ruby</span> <span class="sym">rails</span> <span class="sym">ai_agents</span> <span class="sym">rag</span> <span class="sym">evals</span><span class="punct">]</span>',
+      '  <span class="const">STACK</span> <span class="punct">=</span> <span class="punct">%i[</span><span class="sym">ruby rails python</span><span class="punct">]</span>',
       '  <span class="kw">attr_reader</span> <span class="sym">:name</span><span class="punct">,</span> <span class="sym">:years</span><span class="punct">,</span> <span class="sym">:focus</span>',
       '',
       '  <span class="kw">def</span> <span class="fun">initialize</span>',
@@ -556,31 +580,31 @@ const FILES = {
       '    <span class="punct">{</span> <span class="sym">level:</span> <span class="sym">:senior</span><span class="punct">,</span> <span class="sym">format:</span> <span class="sym">:remote</span> <span class="punct">}</span>',
       '  <span class="kw">end</span>',
       '',
-      '  <span class="cmt"># 7 проектов · 3 в продакшене</span>',
-      '  <span class="cmt"># 238 моделей · 1090 тестов</span>',
-      '  <span class="cmt"># Rails → любой MVC-стек</span>',
+      '  <span class="cmt"># 2 магазина · 1 менеджер</span>',
+      '  <span class="cmt"># Оборот: 10 млн ₽ в месяц</span>',
+      '  <span class="cmt"># Claude Code · Codex · OpenCode</span>',
       '<span class="kw">end</span><span class="caret"></span>'
     ]
   },
 
-  'заметки/опыт.md': { title:'опыт.md', lang:'Markdown', path:'заметки/опыт.md', linesCount:34, md:`
+  'опыт/опыт.md': { title:'опыт.md', lang:'Markdown', path:'опыт/опыт.md', md:`
     <div class="md-doc">
-      <div class="md-meta">заметки/опыт.md</div>
+      <div class="md-meta">опыт/опыт.md</div>
       <h1>Опыт</h1>
-      <p class="md-lead">15 лет в IT. Путь от инфраструктуры до AI-платформ: шесть компаний, полный цикл, продакшен.</p>
+      <p class="md-lead">15 лет в IT, 7 лет в разработке на Ruby on Rails. Проектирую сервисы, организую реализацию через агентов и отвечаю за выпуск и поддержку.</p>
       <div class="md-xp">
 
         <div class="xp live">
-          <div class="yr"><b>2023—26</b></div>
+          <div class="yr"><b>август 2023 — сейчас</b></div>
           <div class="body">
-            <div class="co">Свои продукты <a class="ext" href="https://app.soulance.ru" target="_blank" rel="noopener">app.soulance.ru ↗</a></div>
-            <div class="role">AI Product Engineer · полный цикл</div>
+            <div class="co">ИП · Независимая продуктовая разработка</div>
+            <div class="role">Senior Software Engineer / AI Product Engineer</div>
             <ul>
-              <li>AI-платформа: агенты, RAG, evals, мультитенантность.</li>
-              <li>Отзыво-бот для маркетплейсов: hybrid RAG на pgvector и BM25.</li>
-              <li>Аналитика e-commerce: CatBoost, дашборды, автоматизация.</li>
+              <li>Как технический партнёр автоматизировал работу двух магазинов на Wildberries и Ozon. Один менеджер вёл оба магазина при общем обороте 10 млн ₽ в месяц.</li>
+              <li>Самостоятельно спроектировал архитектуру Soulance OS. Вместе с партнёром развивал Soulance AI.</li>
+              <li>Для проектного бюро разрабатываю ассистента на Python. Для клиентских сайтов создал Sitekit на Rails и Astro.</li>
             </ul>
-            <div class="tags"><span class="pill ai">AI</span><span class="pill">agents</span><span class="pill">RAG</span><span class="pill">evals</span></div>
+            <a class="md-link" href="#проекты/market-pulse.md" data-open="проекты/market-pulse.md">Как работал менеджер →</a>
           </div>
         </div>
 
@@ -590,8 +614,8 @@ const FILES = {
             <div class="co">Wavix <a class="ext" href="https://wavix.com/" target="_blank" rel="noopener">wavix.com ↗</a></div>
             <div class="role">Инженер-разработчик · телеком</div>
             <ul>
-              <li>Распиливали монолит на сервисы: единый Sinatra-шаблон, Service Object.</li>
-              <li>Stripe, репликация таблиц, RabbitMQ, аналитика в ClickHouse.</li>
+              <li>Участвовал в разделении монолита на сервисы. Разработал шаблон на Sinatra и переработал сервисный слой с применением Service Object.</li>
+              <li>Реализовал разовые платежи и подписки через Stripe. Работал с RabbitMQ, репликацией данных и аналитикой в ClickHouse.</li>
             </ul>
             <div class="tags"><span class="pill">Sinatra</span><span class="pill">RabbitMQ</span><span class="pill">ClickHouse</span><span class="pill">Redis</span></div>
           </div>
@@ -603,8 +627,8 @@ const FILES = {
             <div class="co">GeekBrains <a class="ext" href="https://gb.ru/" target="_blank" rel="noopener">gb.ru ↗</a></div>
             <div class="role">Программист-разработчик · edtech</div>
             <ul>
-              <li>Legacy-бизнес-процессы перевёл на ActiveInteraction.</li>
-              <li>Оптимизировал Sidekiq, интеграции по API, внутренний API.</li>
+              <li>Перенёс часть бизнес-логики из старого кода в явную процессную модель на ActiveInteraction.</li>
+              <li>Оптимизировал фоновые задачи Sidekiq. Разрабатывал внутренние API и интеграции с внешними сервисами.</li>
             </ul>
             <div class="tags"><span class="pill">Rails</span><span class="pill">Sidekiq</span><span class="pill">ActiveInteraction</span></div>
           </div>
@@ -651,243 +675,86 @@ const FILES = {
       </div>
     </div>` },
 
-  'заметки/кейсы.md': { title:'кейсы.md', lang:'Markdown', path:'заметки/кейсы.md', linesCount:28, md:`
+  'опыт/компетенции.md': article('опыт/компетенции.md', 'Как я работаю',
+    'Беру задачу от разговора с пользователем до выпуска и поддержки. Сейчас ищу команду, в которой смогу долго развивать продукт в роли senior-инженера.', [
+      ['Backend · Ruby on Rails', 'Семь лет занимаюсь разработкой на Rails. Работал с платежами Stripe, фоновыми задачами Sidekiq и обменом данными через RabbitMQ. Для хранения и аналитики использовал PostgreSQL, Redis и ClickHouse.'],
+      ['Прикладной AI · Python', 'На FastAPI разрабатываю ассистента, который работает с документами и данными проекта. Для проверки вызовов инструментов использую Pydantic. В поиске по товарам совмещаю текстовое и векторное ранжирование.'],
+      ['Интерфейсы и эксплуатация', 'Для кабинета проектного бюро использую React и TypeScript, для клиентских сайтов — Astro. Разворачиваю приложения на Linux с Docker и Ansible. Проверяю изменения через RSpec, Minitest, pytest и Playwright.'],
+      ['Разработка через агентов', 'Сам определяю границы компонентов, критерии приёмки и способы проверки. Реализацию веду через Claude Code, Codex и OpenCode. Проверяю изменения в коде и результаты тестов. Английский B2.']
+    ], 'инженерия/ai-native.md'),
+
+  'проекты/soulance-os.md': article('проекты/soulance-os.md', 'Soulance OS',
+    'После звонка с клиентом нужно сохранить договорённости в CRM, назначить задачи и оставить команде ссылку на исходный разговор. Я связал эти действия в операционной системе для бизнеса.', [
+      ['Один процесс в нескольких сервисах', 'Платформа объединяет корпоративную документацию, трекер задач, CRM и ассистентов. Агенты работают с материалами продукта, сайтами, воронками продаж и контентом.'],
+      ['Мой вклад', 'Самостоятельно спроектировал архитектуру Soulance OS, разделил данные и окружения клиентов. Для каждого агента можно задать доступные инструменты, права и бюджет. Над Soulance AI работал вместе с партнёром.'],
+      ['Как отслеживается работа', 'Собственный слой управления агентами передаёт задание исполнителю через адаптер. Платформа сохраняет исход запуска, расход токенов и стоимость. Если запись в журнал не удалась, обработку можно повторить.'],
+      ['Стек', 'Ruby on Rails, PostgreSQL, Redis, Docker, Ansible, MCP.']
+    ], 'инженерия/архитектура.md'),
+
+  'проекты/hermes-agents.md': article('проекты/hermes-agents.md', 'Hermes Agents',
+    'Для руководителя проектного бюро разрабатываю систему управления проектами и документами с персональным бизнес-ассистентом. Сейчас работаю с одним пользователем и разбираю вместе с ним его повседневные задачи.', [
+      ['Начать в Telegram, продолжить в кабинете', 'У чата и веб-приложения общая история. Когда руководитель открывает карточку контрагента, ассистент получает контекст экрана. Можно уточнить детали прямо в чате, не переписывая название компании.'],
+      ['Проекты и документы', 'В кабинете связал проекты с участниками, задачами, документами и взаиморасчётами. Добавил сравнение редакций и работу с PDF и DOCX. При подтверждении договорённости сохраняется связь с фрагментом расшифровки встречи.'],
+      ['Что проверяю сейчас', 'Может ли ассистент найти обязанность в документе, показать пункт по запросу и ответить на тот же вопрос по другому проекту, не перенеся в него факты из первого.'],
+      ['Стек', 'Python, FastAPI, Pydantic, aiogram, SQLite, React, TypeScript, pytest, Playwright.']
+    ], 'инженерия/llm-harness.md'),
+
+  'проекты/market-pulse.md': article('проекты/market-pulse.md', 'Market Pulse',
+    'Один менеджер вёл два магазина на Wildberries и Ozon. Их общий оборот составлял 10 млн ₽ в месяц. В ассортименте было 30–40 товаров, в день поступало до 50 заказов.', [
+      ['С чего начали', 'В собственном бизнесе я отвечал за IT. Вместе с партнёром разобрал рабочий день менеджера. Чтобы понять, когда заказывать следующую партию, приходилось сверять продажи, остатки и поставки в разных кабинетах.'],
+      ['Как планировали закупки', 'Я собрал данные площадок в одном сервисе. Менеджер мог посмотреть динамику заказов, остатки и ожидаемые поставки. Добавил прогнозы продаж, расчёт экономики товара и планирование закупок с учётом логистики.'],
+      ['На что уходил рекламный бюджет', 'При расходах 200–300 тыс. ₽ в месяц нужно было видеть, какие запросы приводят к заказам. Я связал аналитику запросов с управлением ставками и проверкой рекламных гипотез. Автоматизировал подготовку карточек товаров, включая генерацию изображений.'],
+      ['Стек', 'Ruby on Rails, PostgreSQL, Sidekiq, Python, CatBoost, API Wildberries и Ozon.']
+    ], 'проекты/отвечатор.md'),
+
+  'проекты/отвечатор.md': article('проекты/отвечатор.md', 'Отвечатор 2.0',
+    'Чтобы менеджер не искал заново ответ на каждый повторяющийся вопрос, я разработал отдельный сервис для отзывов и вопросов покупателей.', [
+      ['Почему понадобились два вида поиска', 'В запросе может встретиться точное название модели или описание товара своими словами. Текстовый поиск помогает с названиями и артикулами, векторный находит похожие по смыслу формулировки.'],
+      ['Как формируется ответ', 'Сервис ищет подходящие фрагменты в базе знаний о товарах. Реализовал объединение двух списков результатов по позициям с помощью Reciprocal Rank Fusion. Отобранные сведения служат контекстом для языковой модели.'],
+      ['Стек', 'Ruby on Rails, PostgreSQL, pgvector, RAG, LLM API.']
+    ], 'проекты/market-pulse.md'),
+
+  'проекты/sitekit.md': article('проекты/sitekit.md', 'AiCeh / Sitekit',
+    'В AiCeh начинаем с вопроса, на каком этапе компания теряет потенциального покупателя. Вместе с клиентом разбираем путь от первого контакта до покупки и составляем карту роста.', [
+      ['От разбора к изменениям', 'В зависимости от задачи перерабатываю структуру сайта, визуальные материалы и страницы под поисковые запросы. Для работы с несколькими сайтами разработал Sitekit.'],
+      ['Общая редакция для человека и агента', 'В Kitchen на Rails находятся очередь тем, расписание и отчёты. Через MCP-сервер агенты работают с материалами сайта. Настроил подготовку публикаций, их выпуск и сбор данных для анализа.'],
+      ['Стек', 'Ruby 4, Rails 8, Astro, SQLite, Solid Queue, MCP, Ansible.']
+    ], 'инженерия/ai-native.md'),
+
+  'инженерия/ai-native.md': article('инженерия/ai-native.md', 'Разработка через агентов',
+    'В Soulance код и требования живут в разных репозиториях. Когда мы с партнёром работаем параллельно, агенту нужно найти актуальные правила и сохранить чужие изменения.', [
+      ['01 · От задачи к критериям приёмки', 'Сначала фиксирую сценарий пользователя, границы задачи и наблюдаемый результат. Например, если партнёр уже обновил документ, синхронизация должна остановиться и сохранить его правки.'],
+      ['02 · Контекст для реализации', 'По графу кода нахожу связанные компоненты, по графу документации — требования и решения. Передаю агенту нужные файлы и ограничения. Повторяющиеся процедуры оформляю как инструкции и навыки.'],
+      ['03 · Проверки до выпуска', 'Команда mise run check запускает семь групп проверок локально и в GitLab CI: Ruby-код, границы компонентов, терминология, опечатки, секреты, конфигурации агентов и сценарии автоматизации.'],
+      ['04 · Личная приёмка', 'Сверяю изменения с требованиями и проверяю тесты на сбои. В примере с документацией проверка перед записью останавливает конфликтующую публикацию. В конце сессии хук напоминает обновить документацию, если менялись ключевые компоненты.']
+    ], 'инженерия/архитектура.md'),
+
+  'инженерия/llm-harness.md': article('инженерия/llm-harness.md', 'Как ассистент меняет контакт',
+    'Что должно произойти между просьбой «Добавь ему телефон» и записью в базе? Для ассистента проектного бюро я разработал на Python собственный LLM-harness. На примере контакта покажу, где заканчивается работа модели.', [
+      ['01 · О ком идёт речь', 'Кабинет сообщает, какая карточка открыта. Сервер проверяет доступ к записи и берёт имя из базы. Если карточка недоступна, она не попадает в контекст модели.'],
+      ['02 · Что предлагает модель', 'Вместо команды в свободной форме модель вызывает инструмент propose_plan. Приложение проверяет структуру плана через Pydantic и сопоставляет действие с доступными инструментами.'],
+      ['03 · Кто подтверждает запись', 'Пользователь видит предложение изменить контакт. Он может подтвердить или отменить правку. В тестах проверяю оба сценария и работу с контекстом диалога.'],
+      ['04 · Как проверяю работу с документами', 'Отдельно проверяю извлечение текста, выбор источника и ответ модели по заданному фрагменту. Так можно отличить ошибку чтения файла от ситуации, когда ассистент выбрал документ другого проекта.']
+    ], 'проекты/hermes-agents.md'),
+
+  'инженерия/архитектура.md': article('инженерия/архитектура.md', 'Два агента, один документ',
+    'Оба агента начали с одной версии. Первый закончил и опубликовал правки. Второй ещё работает со старым текстом. Как сохранить результат первого?', [
+      ['Изоляция работы', 'В Soulance OS я выделил каждому запуску временное рабочее дерево Git. У агента своя копия файлов и известная исходная версия. По завершении рабочее дерево удаляется.'],
+      ['Проверка при публикации', 'Изоляция файлов решает только половину задачи. Перед публикацией система проверяет, совпадает ли текущая версия ветки с исходной. Если ветка уже продвинулась, публикация второго агента отклоняется. Его изменения нужно сверить с новой базой.'],
+      ['Что проверяют тесты', 'Параллельные запуски не видят незавершённых правок друг друга. Устаревший результат не попадает в основную ветку. Пустое изменение не создаёт коммит. После завершения запуска временный каталог удаляется.']
+    ], 'проекты/soulance-os.md'),
+
+  'связь/контакты.md': { title:'контакты.md', lang:'Markdown', path:'связь/контакты.md', md:`
     <div class="md-doc">
-      <div class="md-meta">заметки/кейсы.md</div>
-      <h1>Проекты</h1>
-      <p class="md-lead">Шесть проектов: телеком, edtech, госзакупки, AI-платформа. Роль, стек, результат.</p>
-      <div class="proj-grid">
-
-        <div class="pcard">
-          <div class="phead"><div class="pn"><a href="https://app.soulance.ru" target="_blank" rel="noopener">soulance-os</a><span class="arr">↗</span></div><div class="yr">2023—26 · live</div></div>
-          <p class="pd">AI-платформа: агенты, RAG, evals, мультитенантность. 238 моделей и 1090 тестов.</p>
-          <div class="tags"><span class="pill ai">AI</span><span class="pill">agents</span><span class="pill">RAG</span><span class="pill">Rails</span></div>
-        </div>
-
-        <div class="pcard">
-          <div class="phead"><div class="pn"><a href="https://t.me/OTZYVO_BOT" target="_blank" rel="noopener">mpulse_feedbacks</a><span class="arr">↗</span></div><div class="yr">2025 · live</div></div>
-          <p class="pd">Отзыво-бот для маркетплейсов: hybrid RAG, pgvector и BM25, ответы на отзывы.</p>
-          <div class="tags"><span class="pill ai">AI</span><span class="pill">pgvector</span><span class="pill">BM25</span><span class="pill">Telegram</span></div>
-        </div>
-
-        <div class="pcard">
-          <div class="phead"><div class="pn"><a href="https://wavix.com/" target="_blank" rel="noopener">Wavix</a><span class="arr">↗</span></div><div class="yr">2022—23</div></div>
-          <p class="pd">Монолит → сервисы: Sinatra-шаблон, Service Object, Stripe, RabbitMQ, ClickHouse.</p>
-          <div class="tags"><span class="pill">Sinatra</span><span class="pill">RabbitMQ</span><span class="pill">ClickHouse</span></div>
-        </div>
-
-        <div class="pcard">
-          <div class="phead"><div class="pn"><a href="https://gb.ru/" target="_blank" rel="noopener">GeekBrains</a><span class="arr">↗</span></div><div class="yr">2021—22</div></div>
-          <p class="pd">Рефакторинг legacy: ActiveInteraction, оптимизация Sidekiq, интеграции и внутренний API.</p>
-          <div class="tags"><span class="pill">Rails</span><span class="pill">Sidekiq</span><span class="pill">ActiveInteraction</span></div>
-        </div>
-
-        <div class="pcard">
-          <div class="phead"><div class="pn"><a href="https://ceki.ru/" target="_blank" rel="noopener">ЦЭКИ · портал закупок</a><span class="arr">↗</span></div><div class="yr">2019—21</div></div>
-          <p class="pd">Портал закупок: роли, документы, согласования, выгрузки. Rails 5, PostgreSQL, Docker.</p>
-          <div class="tags"><span class="pill">Rails</span><span class="pill">PostgreSQL</span><span class="pill">ActiveAdmin</span><span class="pill">RSpec</span></div>
-        </div>
-
-        <div class="pcard">
-          <div class="phead"><div class="pn">market_pulse</div><div class="yr">2024</div></div>
-          <p class="pd">Аналитика e-commerce: CatBoost, дашборды, автоматизация рутины, 24/7.</p>
-          <div class="tags"><span class="pill ai">AI</span><span class="pill">CatBoost</span><span class="pill">PostgreSQL</span></div>
-        </div>
-
-      </div>
-      <p class="md-note">* публичные ссылки: app.soulance.ru · t.me/OTZYVO_BOT · детали на созвоне</p>
-    </div>` },
-
-  'заметки/пет-проекты.md': { title:'пет-проекты.md', lang:'Markdown', path:'заметки/пет-проекты.md', linesCount:52, md:`
-    <div class="md-doc">
-      <div class="md-meta">заметки/пет-проекты.md</div>
-      <h1>Пет-проекты</h1>
-      <p class="md-lead">Личная лаборатория: идеи, которые проверяю на себе. Часть — про AI и агентов, часть — про видео и e-commerce. Не всё в проде.</p>
-
-      <div class="md-sec"><b>01</b> AI и агенты</div>
-      <div class="proj-grid">
-        <div class="pcard">
-          <div class="phead"><div class="pn">AgentFactory</div><div class="yr">pet · wip</div></div>
-          <p class="pd">Пайплайны AI-агентов для карточек WB/Ozon: команды, Liquid-промпты, прогоны, стоимость.</p>
-          <div class="tags"><span class="pill ai">AI</span><span class="pill">Rails 8</span><span class="pill">Sidekiq</span><span class="pill">Hotwire</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">iKRUGOZOR / Slush.ai</div><div class="yr">pet · wip</div></div>
-          <p class="pd">Дайджест против информационного пузыря: голосовой запрос → источники → перевод и подборка.</p>
-          <div class="tags"><span class="pill ai">AI</span><span class="pill">Rails 8</span><span class="pill">pgvector</span><span class="pill">Claude</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">ai_story_book</div><div class="yr">pet</div></div>
-          <p class="pd">Генерация детских историй: сюжет, текст, иллюстрации, очередь заданий.</p>
-          <div class="tags"><span class="pill ai">AI</span><span class="pill">Rails 7</span><span class="pill">OpenAI</span><span class="pill">Sidekiq</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">agents-graph</div><div class="yr">experiment</div></div>
-          <p class="pd">Визуализация графа агентов и связей: статическая сборка, SVG, без бэкенда.</p>
-          <div class="tags"><span class="pill">Python</span><span class="pill">JavaScript</span><span class="pill">SVG</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">turbo_funnel</div><div class="yr">pet</div></div>
-          <p class="pd">AI-воронка: генерация контента под сегменты, цепочки прогрева, фоновые задачи.</p>
-          <div class="tags"><span class="pill ai">AI</span><span class="pill">Rails 7</span><span class="pill">OpenAI</span><span class="pill">Sidekiq</span></div>
-        </div>
-      </div>
-
-      <div class="md-sec"><b>02</b> Контент и видео</div>
-      <div class="proj-grid">
-        <div class="pcard">
-          <div class="phead"><div class="pn">AI Video Shorts</div><div class="yr">experiment</div></div>
-          <p class="pd">JSON-сценарий → инфографика в ритм: звук, переходы, детерминированный рендер.</p>
-          <div class="tags"><span class="pill">Remotion</span><span class="pill">React</span><span class="pill">TypeScript</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">prod_studio</div><div class="yr">pet · wip</div></div>
-          <p class="pd">Skill-based производство YouTube: один skill — много каналов, Bible и чекпоинты.</p>
-          <div class="tags"><span class="pill">Claude Code</span><span class="pill">Remotion</span><span class="pill">ffmpeg</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">sitekit</div><div class="yr">pet · live</div></div>
-          <p class="pd">Движок сайтов и контент-завод: Rails-админка, Astro-темы, очередь тем, агент.</p>
-          <div class="tags"><span class="pill">Rails 8</span><span class="pill">Astro</span><span class="pill">SQLite</span><span class="pill">MCP</span></div>
-        </div>
-      </div>
-
-      <div class="md-sec"><b>03</b> Эксперименты</div>
-      <div class="proj-grid">
-        <div class="pcard">
-          <div class="phead"><div class="pn">Kindom Simulator</div><div class="yr">experiment</div></div>
-          <p class="pd">Симулятор королевства: события, ресурсы, ходы и реакции на решения.</p>
-          <div class="tags"><span class="pill">Rails 7</span><span class="pill">Turbo</span><span class="pill">Stimulus</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">shock_price</div><div class="yr">pet</div></div>
-          <p class="pd">Мониторинг цен и уведомления: расписания, история, пороги.</p>
-          <div class="tags"><span class="pill">Rails 7</span><span class="pill">Hotwire</span><span class="pill">Sidekiq</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">redprice_bot</div><div class="yr">pet</div></div>
-          <p class="pd">Бот слежения за ценами: Rails-бэкенд и Python-браузер для сбора.</p>
-          <div class="tags"><span class="pill">Rails 6</span><span class="pill">Sidekiq</span><span class="pill">Python</span></div>
-        </div>
-        <div class="pcard">
-          <div class="phead"><div class="pn">multy_parser</div><div class="yr">pet</div></div>
-          <p class="pd">Мультипарсер товаров и выгрузки: несколько источников, нормализация, экспорт.</p>
-          <div class="tags"><span class="pill">Rails 6</span><span class="pill">PostgreSQL</span><span class="pill">Webpacker</span></div>
-        </div>
-      </div>
-
-      <p class="md-note">* pet-проекты и эксперименты · не коммерческие кейсы</p>
-    </div>` },
-
-  'заметки/метрики.md': { title:'метрики.md', lang:'Markdown', path:'заметки/метрики.md', linesCount:16, md:`
-    <div class="md-doc">
-      <div class="md-meta">заметки/метрики.md</div>
-      <h1>Метрики</h1>
-      <p class="md-lead">Сколько, как долго, что в продакшене. Без анимации — просто факты.</p>
-      <div class="md-metrics">
-        <div class="metric"><span class="n">15</span><span class="l">лет в IT</span></div>
-        <div class="metric"><span class="n">7</span><span class="l">лет Rails</span></div>
-        <div class="metric"><span class="n">6</span><span class="l">компаний</span></div>
-        <div class="metric"><span class="n">7</span><span class="l">проектов</span></div>
-        <div class="metric"><span class="n">238</span><span class="l">моделей в платформе</span></div>
-        <div class="metric"><span class="n">1090</span><span class="l">тестов в проде</span></div>
-      </div>
-      <p class="md-note">* по состоянию на 2026</p>
-    </div>` },
-
-  'заметки/стек.md': { title:'стек.md', lang:'Markdown', path:'заметки/стек.md', linesCount:40, md:`
-    <div class="md-doc">
-      <div class="md-meta">заметки/стек.md</div>
-      <h1>Стек</h1>
-      <p class="md-lead">Rails — база. Остальное — по задаче: от инфраструктуры до AI-слоя.</p>
-
-      <div class="stack-tags">
-        <span class="stack-tag"><i></i>senior</span>
-        <span class="stack-tag g"><i></i>full-cycle</span>
-        <span class="stack-tag b"><i></i>remote</span>
-        <span class="stack-tag c"><i></i>AI applied</span>
-      </div>
-
-      <div class="stack-grid">
-
-        <section class="stack-card core">
-          <div class="stack-head">
-            <span class="stack-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
-            <div><h2>Core</h2><p>языки и фреймворки</p></div>
-          </div>
-          <div class="chips">
-            <span class="chip"><span class="d"></span>Ruby</span>
-            <span class="chip"><span class="d"></span>Rails</span>
-            <span class="chip"><span class="d"></span>Python</span>
-            <span class="chip"><span class="d"></span>TypeScript</span>
-            <span class="chip"><span class="d"></span>SQL</span>
-            <span class="chip"><span class="d"></span>Hotwire</span>
-          </div>
-        </section>
-
-        <section class="stack-card ai">
-          <div class="stack-head">
-            <span class="stack-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.9L18.5 9.5l-4.9 1.6L12 16l-1.6-4.9L5.5 9.5l4.9-1.6z"/><path d="M18.5 15.5l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7z"/></svg></span>
-            <div><h2>AI</h2><p>агенты, поиск, качество</p></div>
-          </div>
-          <div class="chips">
-            <span class="chip"><span class="d"></span>LLM</span>
-            <span class="chip"><span class="d"></span>RAG</span>
-            <span class="chip"><span class="d"></span>agents</span>
-            <span class="chip"><span class="d"></span>evals</span>
-            <span class="chip"><span class="d"></span>MCP</span>
-            <span class="chip"><span class="d"></span>pgvector</span>
-          </div>
-        </section>
-
-        <section class="stack-card data">
-          <div class="stack-head">
-            <span class="stack-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
-            <div><h2>Data</h2><p>хранение, поиск, очереди</p></div>
-          </div>
-          <div class="chips">
-            <span class="chip"><span class="d"></span>PostgreSQL</span>
-            <span class="chip"><span class="d"></span>Redis</span>
-            <span class="chip"><span class="d"></span>ClickHouse</span>
-            <span class="chip"><span class="d"></span>Sidekiq</span>
-            <span class="chip"><span class="d"></span>RabbitMQ</span>
-          </div>
-        </section>
-
-        <section class="stack-card infra">
-          <div class="stack-head">
-            <span class="stack-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6.5" rx="1.6"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.6"/><path d="M7.5 7.2h.01M7.5 16.7h.01"/></svg></span>
-            <div><h2>Infra</h2><p>деплой и эксплуатация</p></div>
-          </div>
-          <div class="chips">
-            <span class="chip"><span class="d"></span>Docker</span>
-            <span class="chip"><span class="d"></span>Ansible</span>
-            <span class="chip"><span class="d"></span>CI/CD</span>
-            <span class="chip"><span class="d"></span>Linux</span>
-            <span class="chip"><span class="d"></span>Nginx</span>
-            <span class="chip"><span class="d"></span>Kamal</span>
-          </div>
-        </section>
-
-      </div>
-
-      <div class="stack-note">
-        <div class="k">thesis</div>
-        <p>Rails → любой MVC-стек: те же модели, ORM, миграции, фоновые задачи и конвенции. Поэтому в незнакомый стек вхожу быстро, а не переучиваюсь с нуля.</p>
-      </div>
-    </div>` },
-
-  'заметки/контакты.md': { title:'контакты.md', lang:'Markdown', path:'заметки/контакты.md', linesCount:10, md:`
-    <div class="md-doc">
-      <div class="md-meta">заметки/контакты.md</div>
+      <div class="md-meta">связь/контакты.md</div>
       <h1>Контакт</h1>
-      <p class="md-lead">Без формы на десять полей. Выбери канал.</p>
+      <p class="md-lead">Ищу долгосрочную работу в продуктовой команде. Напишите мне в Telegram или на почту.</p>
       <div class="contact-hero">
         <img class="contact-avatar" src="avatar.jpg" alt="Андрей Фролов">
         <div>
           <div class="contact-name">Андрей Фролов</div>
-          <div class="contact-role">AI Product Engineer · full-cycle · Rails</div>
-          <div class="contact-status"><span class="dot"></span>открыт к предложениям · remote</div>
+          <div class="contact-role">Senior Software Engineer / AI Product Engineer</div>
+          <div class="contact-status"><span class="dot"></span>открыт к предложениям · удалённо · гибрид</div>
         </div>
       </div>
       <div class="md-contacts">
@@ -899,13 +766,31 @@ const FILES = {
           <span class="ct"><span class="k">telegram</span><span class="v">@andrew_jahn</span></span><span class="arr">↗</span></a>
         <a href="https://hh.ru/resume/5bdeed14ff022ddace0039ed1f474a324b7069" target="_blank" rel="noopener">
           <span class="ci hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
-          <span class="ct"><span class="k">hh.ru</span><span class="v">резюме · Senior AI Product Engineer</span></span><span class="arr">↗</span></a>
+          <span class="ct"><span class="k">hh.ru</span><span class="v">Senior Software Engineer / AI Product Engineer</span></span><span class="arr">↗</span></a>
+        <a href="https://hh.ru/resume/1e752db3ff1185cefb0039ed1f62796254624b" target="_blank" rel="noopener">
+          <span class="ci hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+          <span class="ct"><span class="k">hh.ru</span><span class="v">AI Engineer · LLM, RAG, Python</span></span><span class="arr">↗</span></a>
+        <a href="https://hh.ru/resume/a1754faeff1185cfd50039ed1f587639585239" target="_blank" rel="noopener">
+          <span class="ci hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+          <span class="ct"><span class="k">hh.ru</span><span class="v">Senior Ruby on Rails Developer / Backend Engineer</span></span><span class="arr">↗</span></a>
       </div>
-      <p class="md-note">проекты и эксперименты — <a class="md-link" href="#" data-open="заметки/пет-проекты.md">заметки/пет-проекты.md →</a></p>
-      <p class="md-ready"><span class="dot"></span> ready to work · remote · senior</p>
+      <p class="md-ready"><span class="dot"></span> открыт к предложениям · удалённо · гибрид</p>
     </div>` }
 
 };
+
+const tree = document.getElementById('tree');
+for (const [key, file] of Object.entries(FILES)) {
+  const group = file.path.split('/')[0];
+  const id = `fd-${group}`;
+  if (!document.getElementById(id)) {
+    tree.insertAdjacentHTML('beforeend', `
+      <button class="folder" data-toggle="${id}" aria-expanded="true" aria-controls="${id}"><span class="tw">▾</span>${group}</button>
+      <div class="children" id="${id}"></div>`);
+  }
+  document.getElementById(id).insertAdjacentHTML('beforeend', `
+    <button class="file" data-file="${key}"><span class="dot" style="background:${dotColor(file.lang)}"></span>${file.title}</button>`);
+}
 
 const codeEl = document.getElementById('code');
 const codeWrap = document.querySelector('.code-wrap');
@@ -937,6 +822,8 @@ function renderTabs(){
       ${tabs.length>1?`<span class="x" data-close="${key}">×</span>`:''}
     </div>`;
   }).join('');
+  const selectedTab = tabsEl.querySelector('.tab.active');
+  tabsEl.scrollLeft = selectedTab.offsetLeft - tabsEl.offsetLeft;
   mnavEl.innerHTML = Object.keys(FILES).map(key => {
     const f = FILES[key];
     return `<button class="mfile${key===active?' active':''}" data-mfile="${key}">
@@ -970,16 +857,16 @@ function renderCode(){
 
 function renderChrome(){
   const f = FILES[active];
-  const count = f.linesCount || (f.lines ? f.lines.length : 0);
+  const detail = f.md ? 'просмотр' : `${f.lines.length} строка`;
   const parts = f.path.split('/');
   crumbEl.innerHTML = parts.slice(0,-1).map(p => `${p}<span class="sep">/</span>`).join('')
     + `<b>${parts[parts.length-1]}</b>`
     + (f.md ? '<span class="md-mode">просмотр</span>' : '');
   ctxFile.textContent = f.path;
-  ctxMeta.textContent = `${f.lang} · ${count} строк`;
+  ctxMeta.textContent = `${f.lang} · ${detail}`;
   agentFile.textContent = f.path;
   statusLang.textContent = f.lang;
-  statusLines.textContent = `${count} строк`;
+  statusLines.textContent = detail;
   openLine.classList.remove('flash');
   void openLine.offsetWidth;
   openLine.classList.add('flash');
@@ -987,7 +874,9 @@ function renderChrome(){
 
 function activate(key){
   active = key;
+  history.replaceState(null, '', '#' + key);
   codeWrap.scrollTop = 0;
+  codeWrap.scrollLeft = 0;
   if(!tabs.includes(key)) {
     tabs.push(key);
     if(tabs.length > 5){
@@ -1013,7 +902,7 @@ mnavEl.addEventListener('click', (e) => {
 // top write button -> contacts
 document.getElementById('writeBtn').addEventListener('click', (e) => {
   e.preventDefault();
-  activate('заметки/контакты.md');
+  activate('связь/контакты.md');
 });
 
 // file menu
@@ -1022,7 +911,7 @@ document.querySelector('.explorer').addEventListener('click', (e) => {
   if(file) activate(file.dataset.file);
   const folder = e.target.closest('.folder');
   if(folder){
-    folder.classList.toggle('closed');
+    folder.setAttribute('aria-expanded', String(!folder.classList.toggle('closed')));
     const kids = document.getElementById(folder.dataset.toggle);
     if(kids) kids.classList.toggle('hidden');
   }
@@ -1041,9 +930,7 @@ tabsEl.addEventListener('click', (e) => {
     tabs = tabs.filter(t => t !== key);
     if(!tabs.length) tabs = ['инженер.rb'];
     if(active === key) active = tabs[tabs.length-1];
-    renderTabs();
-    renderCode();
-    renderChrome();
+    activate(active);
     return;
   }
   const tab = e.target.closest('[data-tab]');
@@ -1067,10 +954,16 @@ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 setTimeout(revealAll, 6000);
 
-// initial render
-renderTabs();
-renderCode();
-renderChrome();
+function openLocation(){
+  const key = Object.keys(FILES).find(k => encodeURI(k) === location.hash.slice(1));
+  if(key || active !== 'инженер.rb') return activate(key || 'инженер.rb');
+  tree.querySelector(".file").classList.add("active");
+  renderTabs();
+  renderCode();
+  renderChrome();
+}
+window.addEventListener('hashchange', openLocation);
+openLocation();
 </script>
 </body>
 </html>
