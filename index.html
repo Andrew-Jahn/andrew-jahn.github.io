@@ -572,10 +572,6 @@ const FILES = {
       '  <span class="kw">def</span> <span class="fun">next_role</span>',
       '    <span class="punct">{</span> <span class="sym">level:</span> <span class="sym">:senior</span><span class="punct">,</span> <span class="sym">format:</span> <span class="sym">:remote</span> <span class="punct">}</span>',
       '  <span class="kw">end</span>',
-      '',
-      '  <span class="cmt"># 2 магазина · 1 менеджер</span>',
-      '  <span class="cmt"># Оборот: 10 млн ₽ в месяц</span>',
-      '  <span class="cmt"># Claude Code · Codex · OpenCode</span>',
       '<span class="kw">end</span><span class="caret"></span>'
     ]
   },
@@ -835,7 +831,7 @@ function renderCode(){
 
 function renderChrome(){
   const f = FILES[active];
-  const detail = f.md ? 'просмотр' : `${f.lines.length} строка`;
+  const detail = f.md ? 'просмотр' : `${f.lines.length} строк`;
   statusLang.textContent = f.lang;
   statusLines.textContent = detail;
   play();
