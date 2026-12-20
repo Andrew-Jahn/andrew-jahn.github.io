@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Андрей Фролов — Senior Software Engineer / AI Product Engineer</title>
-<meta name="description" content="Андрей Фролов — Senior Software Engineer / AI Product Engineer. 15 лет в IT, 7 лет Rails, полный цикл: агенты, RAG, evals, инфраструктура.">
+<meta name="description" content="Андрей Фролов — Senior Software Engineer. 15 лет в IT, 7 лет на Ruby on Rails. Спроектировал архитектуру Soulance OS и разработал среду для запуска AI-агентов.">
 <meta name="theme-color" content="#1B1D21">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Андрей Фролов — Senior Software Engineer / AI Product Engineer">
-<meta property="og:description" content="Ruby on Rails и Python. Как я автоматизировал работу двух магазинов, проектирую AI-ассистентов и проверяю код агентов.">
+<meta property="og:description" content="Как я спроектировал Soulance OS, организовал параллельную работу AI-агентов и автоматизировал работу двух магазинов.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1D21'/%3E%3Cpath d='M20 24l10 8-10 8' stroke='%2398C379' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 42h12' stroke='%23E5C07B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -539,7 +539,7 @@
     <span class="br">⎇ main</span>
     <div class="right">
       <span id="statusLang">Ruby</span>
-      <span id="statusLines">20 строк</span>
+      <span id="statusLines">Строк: 22</span>
     </div>
   </footer>
 
@@ -564,17 +564,22 @@ const FILES = {
     title:'инженер.rb', lang:'Ruby', path:'код/инженер.rb', hl:12,
     lines:[
       '<span class="kw">class</span> <span class="const">Engineer</span>',
-      '  <span class="const">STACK</span> <span class="punct">=</span> <span class="punct">%i[</span><span class="sym">ruby rails python</span><span class="punct">]</span>',
-      '  <span class="kw">attr_reader</span> <span class="sym">:name</span><span class="punct">,</span> <span class="sym">:years</span><span class="punct">,</span> <span class="sym">:focus</span>',
+      '  <span class="const">BACKEND</span>  <span class="punct">= %i[</span><span class="sym">ruby rails python fastapi</span><span class="punct">]</span>',
+      '  <span class="const">FRONTEND</span> <span class="punct">= %i[</span><span class="sym">react typescript astro</span><span class="punct">]</span>',
+      '  <span class="const">INFRA</span>    <span class="punct">= %i[</span><span class="sym">linux docker ansible</span><span class="punct">]</span>',
+      '',
+      '  <span class="kw">attr_reader</span> <span class="sym">:name, :years, :rails_years, :focus</span>',
       '',
       '  <span class="kw">def</span> <span class="fun">initialize</span>',
-      '    <span class="field">@name</span>  <span class="punct">=</span> <span class="str">"Андрей Фролов"</span>',
-      '    <span class="field">@years</span> <span class="punct">=</span> <span class="num">15</span>',
-      '    <span class="field">@rails</span> <span class="punct">=</span> <span class="num">7</span>',
-      '    <span class="field">@focus</span> <span class="punct">=</span> <span class="punct">%i[</span><span class="sym">ai_agents</span> <span class="sym">rag</span> <span class="sym">evals</span><span class="punct">]</span>',
+      '    <span class="field">@name</span>        <span class="punct">=</span> <span class="str">"Андрей Фролов"</span>',
+      '    <span class="field">@years</span>       <span class="punct">=</span> <span class="num">15</span>',
+      '    <span class="field">@rails_years</span> <span class="punct">=</span> <span class="num">7</span>',
+      '    <span class="field">@focus</span>       <span class="punct">= %i[</span><span class="sym">ai_agents rag evals</span><span class="punct">]</span>',
       '  <span class="kw">end</span>',
       '',
-      '  <span class="kw">def</span> <span class="fun">available?</span> <span class="punct">=</span> <span class="kw">true</span>',
+      '  <span class="kw">def</span> <span class="fun">available?</span>',
+      '    <span class="kw">true</span>',
+      '  <span class="kw">end</span>',
       '',
       '  <span class="kw">def</span> <span class="fun">next_role</span>',
       '    <span class="punct">{</span> <span class="sym">level:</span> <span class="sym">:senior</span><span class="punct">,</span> <span class="sym">format:</span> <span class="sym">:remote</span> <span class="punct">}</span>',
@@ -587,7 +592,7 @@ const FILES = {
     <div class="md-doc">
 
       <h1>Опыт</h1>
-      <p class="md-lead">15 лет в IT, 7 лет в разработке на Ruby on Rails. Проектирую сервисы, организую реализацию через агентов и отвечаю за выпуск и поддержку.</p>
+      <p class="md-lead">Начинал с администрирования FreeBSD и Linux. Ещё системным администратором писал на Ruby утилиты для мониторинга. С 2019 года разрабатываю веб-приложения на Rails. Сейчас проектирую сервисы для работы с AI-агентами.</p>
       <div class="md-xp">
 
         <div class="xp live">
@@ -596,11 +601,13 @@ const FILES = {
             <div class="co">ИП · Независимая продуктовая разработка</div>
             <div class="role">Senior Software Engineer / AI Product Engineer</div>
             <ul>
-              <li>Как технический партнёр автоматизировал работу двух магазинов на Wildberries и Ozon. Один менеджер вёл оба магазина при общем обороте 10 млн ₽ в месяц.</li>
-              <li>Самостоятельно спроектировал архитектуру Soulance OS. Вместе с партнёром развивал Soulance AI.</li>
-              <li>Для проектного бюро разрабатываю ассистента на Python. Для клиентских сайтов создал Sitekit на Rails и Astro.</li>
+              <li>Спроектировал архитектуру Soulance OS. На Rails разработал систему управления AI-агентами. Для параллельной работы с документами выделил каждому запуску отдельное рабочее дерево Git.</li>
+              <li>Вместе с партнёром развивал Soulance AI. В Soulance Docs мы описали, как ставить задачи агентам и проверять результат. Часть правил я перенёс в автоматические проверки кода.</li>
+              <li>Автоматизировал работу двух магазинов на Wildberries и Ozon. Один менеджер вёл оба магазина с общим оборотом 10 млн ₽ в месяц.</li>
+              <li>Для проектного бюро разрабатываю ассистента на Python и личный кабинет на React. Для клиентских сайтов создал Sitekit на Rails и Astro.</li>
             </ul>
-            <a class="md-link" href="#проекты/market-pulse.md" data-open="проекты/market-pulse.md">Как работал менеджер →</a>
+            <a class="md-link" href="#проекты/soulance-os.md" data-open="проекты/soulance-os.md">Как устроена Soulance OS →</a>
+            <a class="md-link" href="#проекты/market-pulse.md" data-open="проекты/market-pulse.md">Как один менеджер вёл два магазина →</a>
           </div>
         </div>
 
@@ -610,8 +617,8 @@ const FILES = {
             <div class="co">Wavix <a class="ext" href="https://wavix.com/" target="_blank" rel="noopener">wavix.com ↗</a></div>
             <div class="role">Инженер-разработчик · телеком</div>
             <ul>
-              <li>Участвовал в разделении монолита на сервисы. Разработал шаблон на Sinatra и переработал сервисный слой с применением Service Object.</li>
-              <li>Реализовал разовые платежи и подписки через Stripe. Работал с RabbitMQ, репликацией данных и аналитикой в ClickHouse.</li>
+              <li>Вместе с командой разделял монолит на сервисы. Создал шаблон сервиса на Sinatra и вынес бизнес-операции в отдельные классы (Service Objects).</li>
+              <li>Подключил разовые платежи и подписки через Stripe. Работал с очередями RabbitMQ, репликацией данных и аналитикой в ClickHouse.</li>
             </ul>
             <div class="tags"><span class="pill">Sinatra</span><span class="pill">RabbitMQ</span><span class="pill">ClickHouse</span><span class="pill">Redis</span></div>
           </div>
@@ -623,7 +630,7 @@ const FILES = {
             <div class="co">GeekBrains <a class="ext" href="https://gb.ru/" target="_blank" rel="noopener">gb.ru ↗</a></div>
             <div class="role">Программист-разработчик · edtech</div>
             <ul>
-              <li>Перенёс часть бизнес-логики из старого кода в явную процессную модель на ActiveInteraction.</li>
+              <li>Выделил часть бизнес-логики в отдельные операции на ActiveInteraction.</li>
               <li>Оптимизировал фоновые задачи Sidekiq. Разрабатывал внутренние API и интеграции с внешними сервисами.</li>
             </ul>
             <div class="tags"><span class="pill">Rails</span><span class="pill">Sidekiq</span><span class="pill">ActiveInteraction</span></div>
@@ -636,8 +643,7 @@ const FILES = {
             <div class="co">ЦЭКИ <a class="ext" href="https://ceki.ru/" target="_blank" rel="noopener">ceki.ru ↗</a></div>
             <div class="role">Программист-разработчик · госзакупки</div>
             <ul>
-              <li>Портал закупок: роли, документы, согласования, выгрузки.</li>
-              <li>Rails 5, PostgreSQL, Docker, Puma, Nginx, RSpec.</li>
+              <li>Разрабатывал портал госзакупок на Rails 5. Работал над разграничением прав по ролям, согласованием документов и выгрузкой данных.</li>
             </ul>
             <div class="tags"><span class="pill">Rails</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span><span class="pill">RSpec</span></div>
           </div>
@@ -649,8 +655,8 @@ const FILES = {
             <div class="co">Группа Цифровой Октябрь <a class="ext" href="https://digitaloctober.ru/" target="_blank" rel="noopener">digitaloctober.ru ↗</a></div>
             <div class="role">Системный администратор Unix · инфраструктура</div>
             <ul>
-              <li>ПМЭФ, Веб-выборы, ЕГЭ: масштабное видеонаблюдение и сервисы.</li>
-              <li>Zabbix, bash/ruby-утилиты для мониторинга и анализа.</li>
+              <li>Поддерживал инфраструктуру видеонаблюдения на ПМЭФ, ЕГЭ и в проекте «Веб-выборы».</li>
+              <li>Настраивал мониторинг в Zabbix, писал утилиты на Bash и Ruby для анализа работы сервисов.</li>
             </ul>
             <div class="tags"><span class="pill">Linux</span><span class="pill">Zabbix</span><span class="pill">Bash</span><span class="pill">Ruby</span></div>
           </div>
@@ -662,7 +668,7 @@ const FILES = {
             <div class="co">АСК Юнион <a class="ext" href="http://www.askunion.ru" target="_blank" rel="noopener">askunion.ru ↗</a></div>
             <div class="role">Системный администратор</div>
             <ul>
-              <li>FreeBSD: веб, почта, файлы, бэкапы на 30 машин.</li>
+              <li>Администрировал веб-сервер, почту и файловый сервер на FreeBSD. Отвечал за резервное копирование на 30 машинах.</li>
             </ul>
             <div class="tags"><span class="pill">FreeBSD</span><span class="pill">Postfix</span><span class="pill">Samba</span></div>
           </div>
@@ -671,19 +677,23 @@ const FILES = {
       </div>
     </div>` },
 
-  'опыт/компетенции.md': article('опыт/компетенции.md', 'Как я работаю',
-    'Беру задачу от разговора с пользователем до выпуска и поддержки. Сейчас ищу команду, в которой смогу долго развивать продукт в роли senior-инженера.', [
-      ['Backend · Ruby on Rails', 'Семь лет занимаюсь разработкой на Rails. Работал с платежами Stripe, фоновыми задачами Sidekiq и обменом данными через RabbitMQ. Для хранения и аналитики использовал PostgreSQL, Redis и ClickHouse.'],
-      ['Прикладной AI · Python', 'На FastAPI разрабатываю ассистента, который работает с документами и данными проекта. Для проверки вызовов инструментов использую Pydantic. В поиске по товарам совмещаю текстовое и векторное ранжирование.'],
-      ['Интерфейсы и эксплуатация', 'Для кабинета проектного бюро использую React и TypeScript, для клиентских сайтов — Astro. Разворачиваю приложения на Linux с Docker и Ansible. Проверяю изменения через RSpec, Minitest, pytest и Playwright.'],
-      ['Разработка через агентов', 'Сам определяю границы компонентов, критерии приёмки и способы проверки. Реализацию веду через Claude Code, Codex и OpenCode. Проверяю изменения в коде и результаты тестов. Английский B2.']
+  'опыт/компетенции.md': article('опыт/компетенции.md', 'Компетенции',
+    '15 лет в IT. Начинал системным администратором Unix, семь лет разрабатываю приложения на Ruby on Rails. В Soulance OS спроектировал архитектуру платформы и разработал среду для запуска AI-агентов.', [
+      ['AI-агенты · Soulance OS', 'Для каждого агента можно задать права, доступные инструменты и бюджет. Чтобы несколько агентов могли параллельно править документы, я выделил каждому запуску отдельный Git worktree. Если за это время основная ветка изменилась, система отклоняет публикацию.'],
+      ['Организация разработки · Soulance Docs', 'Вместе с командой выстроил процесс разработки в Soulance Docs. В ТЗ фиксируем, как должна вести себя система, какой компонент за это отвечает и как проверить результат. Например, в тесте два агента начинают с одной версии документа. Проверяем, что второй не затрёт правки первого.'],
+      ['Бэкенд · Ruby on Rails и Python', 'На Rails интегрировал платежи Stripe, запускал фоновые задачи через Sidekiq и настраивал обмен сообщениями через RabbitMQ. На Python и FastAPI разрабатываю ассистента проектного бюро. Аргументы вызовов инструментов проверяю через Pydantic.'],
+      ['Фронтенд · React и TypeScript', 'На React и TypeScript разрабатываю личный кабинет проектного бюро. Для клиентских сайтов использую Astro. Пользовательские сценарии проверяю в Playwright.'],
+      ['Инфраструктура · Linux, Docker и Ansible', 'Работал с системами видеонаблюдения на ПМЭФ и ЕГЭ. Настраивал мониторинг в Zabbix, писал утилиты на Bash и Ruby. Сейчас разворачиваю приложения на Linux с помощью Docker и Ansible.'],
+      ['Данные и тестирование', 'Для хранения и аналитики использовал PostgreSQL, Redis и ClickHouse. На Ruby пишу тесты в RSpec и Minitest, на Python использую pytest.'],
+      ['Английский', 'B2.']
     ], 'инженерия/ai-native.md'),
 
   'проекты/soulance-os.md': article('проекты/soulance-os.md', 'Soulance OS',
-    'После звонка с клиентом нужно сохранить договорённости в CRM, назначить задачи и оставить команде ссылку на исходный разговор. Я связал эти действия в операционной системе для бизнеса.', [
-      ['Один процесс в нескольких сервисах', 'Платформа объединяет корпоративную документацию, трекер задач, CRM и ассистентов. Агенты работают с материалами продукта, сайтами, воронками продаж и контентом.'],
-      ['Мой вклад', 'Самостоятельно спроектировал архитектуру Soulance OS, разделил данные и окружения клиентов. Для каждого агента можно задать доступные инструменты, права и бюджет. Над Soulance AI работал вместе с партнёром.'],
-      ['Как отслеживается работа', 'Собственный слой управления агентами передаёт задание исполнителю через адаптер. Платформа сохраняет исход запуска, расход токенов и стоимость. Если запись в журнал не удалась, обработку можно повторить.'],
+    'Спроектировал архитектуру Soulance OS и связал AI-агентов с CRM, трекером задач и документами компании. Например, после звонка команда может сохранить договорённости в CRM и поставить задачи со ссылкой на разговор.', [
+      ['Управление агентами', 'В Rails я разделил настройку агентов и выполнение задач. Права, инструменты и бюджет каждого агента задаются в Soulance OS. За запуск отвечает Paperclip, который я подключил через адаптер. Над Soulance AI работал вместе с партнёром.'],
+      ['Если уведомление потерялось', 'Обычно Paperclip сообщает платформе, что агент закончил работу. На случай пропуска я добавил периодическую сверку. Если уведомление и сверка приходят одновременно, блокировка строки в PostgreSQL не даёт записать один запуск дважды. В журнале видны итог, расход токенов и стоимость.'],
+      ['Облачные рабочие места · Docker', 'Личное рабочее место сотрудника в облаке запускается в отдельном Docker-контейнере. При каждом git fetch и git push сервер проверяет адрес репозитория и текущие права сотрудника.'],
+      ['Параллельная работа · Git', 'Каждый запуск агента получает отдельный Git worktree. Если два агента правят один документ, они видят только свои изменения. Как при публикации сохранить правки первого агента, разбираю на следующей странице.'],
       ['Стек', 'Ruby on Rails, PostgreSQL, Redis, Docker, Ansible, MCP.']
     ], 'инженерия/архитектура.md'),
 
@@ -717,12 +727,12 @@ const FILES = {
       ['Стек', 'Ruby 4, Rails 8, Astro, SQLite, Solid Queue, MCP, Ansible.']
     ], 'инженерия/ai-native.md'),
 
-  'инженерия/ai-native.md': article('инженерия/ai-native.md', 'Разработка через агентов',
-    'В Soulance код и требования живут в разных репозиториях. Когда мы с партнёром работаем параллельно, агенту нужно найти актуальные правила и сохранить чужие изменения.', [
-      ['От задачи к критериям приёмки', 'Сначала фиксирую сценарий пользователя, границы задачи и наблюдаемый результат. Например, если партнёр уже обновил документ, синхронизация должна остановиться и сохранить его правки.'],
-      ['Контекст для реализации', 'По графу кода нахожу связанные компоненты, по графу документации — требования и решения. Передаю агенту нужные файлы и ограничения. Повторяющиеся процедуры оформляю как инструкции и навыки.'],
-      ['Проверки до выпуска', 'Команда mise run check запускает семь групп проверок локально и в GitLab CI: Ruby-код, границы компонентов, терминология, опечатки, секреты, конфигурации агентов и сценарии автоматизации.'],
-      ['Личная приёмка', 'Сверяю изменения с требованиями и проверяю тесты на сбои. В примере с документацией проверка перед записью останавливает конфликтующую публикацию. В конце сессии хук напоминает обновить документацию, если менялись ключевые компоненты.']
+  'инженерия/ai-native.md': article('инженерия/ai-native.md', 'Как я работаю с AI-агентами',
+    'В Soulance мы с партнёром ведём требования и архитектурные решения в Soulance Docs, а код храним в репозиториях компонентов. Я выстроил процесс, по которому ставлю задачи агентам и проверяю их работу.', [
+      ['Что поручаю агенту', 'Сначала описываю сценарий и решаю, где проверять каждое условие. Например, сотруднику закрыли доступ к документам, а его облачное рабочее место всё ещё открыто. При следующем запросе доступа к Git сервер должен вернуть 403 и объяснить причину отказа.'],
+      ['Как делю задачу', 'В этом примере один компонент проверяет права сотрудника и адрес репозитория. Другой переводит отказ в HTTP-ответ. По графам документации и кода нахожу связанные решения, файлы и тесты. Передаю их агенту вместе с критериями приёмки.'],
+      ['Какие правила проверяю автоматически', 'Часть словаря Soulance Docs я превратил в правила для ast-grep. Например, в новом Ruby-коде для компании используем Company. Если агент введёт Tenant, проверка укажет на ошибку. Для методов библиотеки acts_as_tenant я сделал исключение.'],
+      ['Что проверяю на ревью', 'Смотрю diff и читаю тесты. Например, если в тесте подставить готовый отказ, он проверит код 403 и текст ошибки. Решение о том, кому разрешён доступ, нужно проверить отдельно. Статические проверки запускаю через mise run check, полный прогон с тестовой базой — через mise run check-full.']
     ], 'инженерия/архитектура.md'),
 
   'инженерия/llm-harness.md': article('инженерия/llm-harness.md', 'Как ассистент меняет контакт',
@@ -838,7 +848,7 @@ function renderCode(){
 
 function renderChrome(){
   const f = FILES[active];
-  const detail = f.md ? 'просмотр' : `${f.lines.length} строк`;
+  const detail = f.md ? 'просмотр' : `Строк: ${f.lines.length}`;
   statusLang.textContent = f.lang;
   statusLines.textContent = detail;
   play();
@@ -915,7 +925,7 @@ tabsEl.addEventListener('click', (e) => {
 
 // Scripted agent conversations. Only known commands and portfolio files can run.
 const scenes = {
- 'инженер.rb':['15 лет в IT. Семь лет на Rails.','А как он работает с агентами?','Нашёл разбор от постановки задачи до ревью.','инженерия/ai-native.md'],
+ 'инженер.rb':['В Soulance OS агенты работают параллельно.','А если оба правят один документ?','Покажу, как Андрей защитил правки от перезаписи.','инженерия/архитектура.md'],
  'market-pulse.md':['Два магазина. Один менеджер.','Как решали, когда пополнить склад?','Сверяли продажи, остатки и сроки поставки. А вот кто отвечал покупателям.','проекты/отвечатор.md'],
  'hermes-agents.md':['Ассистент проектного бюро.','Кто разрешает менять данные?','Пользователь. Нашёл пример с номером телефона.','инженерия/llm-harness.md'],
  'soulance-os.md':['Несколько агентов в одном проекте.','А если оба исправят один файл?','Нашёл разбор конфликта версий.','инженерия/архитектура.md'],
