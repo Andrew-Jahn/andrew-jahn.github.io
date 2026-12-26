@@ -479,6 +479,101 @@
     #prompt input{font-size:16px}
   }
 
+
+  /* v2 typography polish + engineering log & artifacts */
+  .md-doc h1{font-family:var(--sans);font-size:clamp(32px,3.4vw,43px);font-weight:600;line-height:1.12;letter-spacing:-.035em;color:#fff;text-wrap:balance}
+  .md-doc > .md-lead{max-width:68ch;font-family:var(--sans);font-size:18.5px;line-height:1.68;color:var(--muted);text-wrap:pretty}
+  .md-sec + .md-lead{font-size:16.5px;line-height:1.65;color:var(--muted)}
+
+  /* story rhythm & readable measure */
+  .story h1{font-family:var(--sans);font-size:clamp(30px,3.1vw,40px);line-height:1.14;letter-spacing:-.035em}
+  .story .md-lead{max-width:68ch;font-family:var(--sans);font-size:18.5px;line-height:1.64;margin:16px 0 36px;color:var(--muted)}
+  .story section{margin:0 0 28px}
+  .story h2{font-family:var(--sans);font-size:20px;line-height:1.32;color:#F4F7FA;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+  .story section p{max-width:68ch;font-family:var(--sans);color:#C6D0DB;font-size:16.5px;line-height:1.68;text-wrap:pretty;margin:0}
+  .story section p + p{margin-top:12px}
+  .story section a.inline-ext{color:var(--fun);border-bottom:1px solid rgba(86,182,194,.3);transition:color .25s var(--ease)}
+  .story section a.inline-ext:hover{color:#fff;border-color:#fff}
+  .story ul{max-width:68ch;margin:10px 0 0;padding:0;list-style:none;font-family:var(--sans)}
+  .story li{position:relative;padding-left:16px;font-size:16px;line-height:1.65;color:#C6D0DB}
+  .story li b{color:var(--ink);font-weight:600}
+  .story li + li{margin-top:7px}
+  .story li::before{content:'–';position:absolute;left:0;color:#5A6370}
+  .story section:has(+ pre.artifact)::after,
+  .story section:has(+ .callout-log)::after{bottom:-10px;opacity:.55}
+  .story .md-link{margin-top:32px}
+
+  /* experience contrast & link spacing */
+  .xp li b{color:var(--ink);font-weight:600}
+  .xp .md-link{margin:12px 18px 0 0}
+
+  /* prod.log hero */
+  .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.04em;margin-bottom:16px}
+  .hero-kicker .k-dot{width:6px;height:6px;border-radius:50%;background:var(--str);box-shadow:0 0 0 4px rgba(152,195,121,.12);flex:none}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 34px;align-items:stretch}
+  .hstat{position:relative;display:flex;flex-direction:column;justify-content:center;height:100%;padding:18px 18px 16px;border:1px solid rgba(255,255,255,.085);border-radius:11px;
+    background:linear-gradient(180deg,#272B31 0%,#21242A 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+  .hstat b{display:block;margin:0;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:clamp(20px,1.9vw,25px);line-height:1.15;color:#fff;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+  .hstat span{display:block;margin-top:10px;font-family:var(--sans);font-size:13.5px;line-height:1.48;color:var(--muted)}
+
+  /* incident trace list — Golos Text for prose, Mono strictly for badge & action */
+  .trace-list{display:flex;flex-direction:column;gap:8px;margin:18px 0 34px}
+  .trace-item{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:start;gap:14px;
+    padding:14px 16px;border:1px solid rgba(255,255,255,.075);border-radius:10px;
+    background:linear-gradient(180deg,#21242A,#1E2126);
+    font-family:var(--sans);font-size:14.5px;line-height:1.52;color:var(--muted);
+    transition:border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+  .trace-item:hover{border-color:rgba(86,182,194,.38);background:linear-gradient(180deg,#262A32,#22262D);color:var(--ink)}
+  .trace-badge{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;line-height:1.2;
+    padding:4px 7px;margin-top:1px;border-radius:5px;text-align:center;white-space:nowrap}
+  .trace-badge.rej{color:#E06C75;background:rgba(224,108,117,.10);border:1px solid rgba(224,108,117,.26)}
+  .trace-badge.ok{color:#98C379;background:rgba(152,195,121,.10);border:1px solid rgba(152,195,121,.26)}
+  .trace-badge.warn{color:#E5C07B;background:rgba(229,192,123,.10);border:1px solid rgba(229,192,123,.26)}
+  .trace-badge.gate{color:#56B6C2;background:rgba(86,182,194,.10);border:1px solid rgba(86,182,194,.26)}
+  .trace-go{font-family:var(--mono);color:var(--fun);font-size:12px;line-height:1.52;white-space:nowrap;padding-top:1px;
+    transition:transform .25s var(--ease),color .25s var(--ease)}
+  .trace-item:hover .trace-go{color:#fff;transform:translateX(3px)}
+
+  /* code artifacts & callouts — aligned to story text rail */
+  pre.artifact{margin:14px 0 0;padding:16px 18px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.085);background:#17191D;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 26px rgba(0,0,0,.22);
+    font-family:var(--mono);font-size:13px;line-height:1.68;tab-size:2;color:#D6DEE8;
+    overflow-x:auto;white-space:pre;scrollbar-width:thin;scrollbar-color:#3A3E45 transparent}
+  pre.artifact .c-dim{color:#7B8494}
+  pre.artifact .c-ok{color:#98C379}
+  pre.artifact .c-err{color:#E06C75}
+  pre.artifact .c-warn{color:#E5C07B}
+  pre.artifact .c-kw{color:#CC7832}
+  pre.artifact .c-fn{color:#56B6C2}
+  .artifact-cap{font-family:var(--mono);font-size:11.5px;line-height:1.45;color:var(--dim);margin:8px 0 28px}
+  .artifact-cap::before{content:'↳ ';color:#5A6370}
+  .callout-log{max-width:68ch;margin:16px 0 28px;padding:14px 18px;
+    border:1px solid rgba(229,192,123,.18);border-left:2.5px solid var(--num);
+    background:linear-gradient(90deg,rgba(229,192,123,.075),rgba(229,192,123,.015));
+    border-radius:0 10px 10px 0;font-family:var(--sans);font-size:15.5px;line-height:1.62;color:var(--ink)}
+  .callout-log b{color:var(--num);font-weight:600}
+
+  .story pre.artifact,
+  .story .artifact-cap,
+  .story .callout-log{margin-left:44px}
+
+  @media (max-width:700px){
+    .md-doc h1{font-size:29px}
+    .md-doc > .md-lead,.story .md-lead{font-size:16.5px}
+    .hero-stats{grid-template-columns:1fr}
+    .trace-item{grid-template-columns:1fr;gap:8px;padding:13px 14px}
+    .trace-badge{justify-self:start}
+    .trace-go{justify-self:end}
+  }
+  @media (max-width:600px){
+    .story pre.artifact,
+    .story .artifact-cap,
+    .story .callout-log{margin-left:32px}
+    pre.artifact{font-size:12px;padding:13px 14px}
+  }
+
 </style>
 </head>
 <body>
@@ -490,7 +585,7 @@
     <div class="win-right">
       <button id="toggle" aria-controls="terminal" aria-expanded="true">›_ Терминал</button>
       <span class="win-status"><span class="dot"></span>открыт к предложениям</span>
-      <a class="win-cta" href="#связь/контакты.md" id="writeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>написать</a>
+      <a class="win-cta" href="#связь/контакты.md" id="writeBtn" data-open="связь/контакты.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>написать</a>
     </div>
   </header>
 
@@ -521,7 +616,7 @@
 
     <aside class="agent" id="terminal" aria-label="Терминал агентов">
       <div class="agent-bar">
-        ›_ AGENTS <span>/ demo</span>
+        ›_ PROD <span>/ trace</span>
         <button id="again" aria-label="Повторить" title="Повторить">↻</button>
         <button id="pause" aria-label="Пауза">Ⅱ</button>
       </div>
@@ -538,241 +633,376 @@
   <footer class="status">
     <span class="br">⎇ main</span>
     <div class="right">
-      <span id="statusLang">Ruby</span>
-      <span id="statusLines">Строк: 22</span>
+      <span id="statusLang">Log</span>
+      <span id="statusLines">просмотр</span>
     </div>
   </footer>
 
 </div>
 
 <script>
-// The explorer and mobile strip share the same ordered set of documents.
-function article(path, heading, intro, sections, next) {
+function storyDoc(path, heading, lead, blocks, next) {
   const title = path.split('/').pop();
+  const body = blocks.map(b => {
+    if (b.type === 'code') {
+      return `<pre class="artifact">${b.code}</pre>${b.cap ? `<div class="artifact-cap">${b.cap}</div>` : ''}`;
+    }
+    if (b.type === 'note') {
+      return `<div class="callout-log">${b.text}</div>`;
+    }
+    const paras = Array.isArray(b.p) ? b.p.map(x => `<p>${x}</p>`).join('') : (b.p ? `<p>${b.p}</p>` : '');
+    const list = b.list ? `<ul>${b.list.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+    return `<section><h2>${b.h}</h2>${paras}${list}</section>`;
+  }).join('\n');
   const md = `<article class="md-doc story">
-
     <h1>${heading}</h1>
-    <p class="md-lead">${intro}</p>
-    ${sections.map(([label, text]) => `<section><h2>${label}</h2><p>${text}</p></section>`).join('\n')}
+    <p class="md-lead">${lead}</p>
+    ${body}
     <a class="md-link" href="#${next}" data-open="${next}"><span>Дальше</span>${next} →</a>
   </article>`;
   return {title, path, lang:'Markdown', md};
 }
 
 const FILES = {
-  'инженер.rb': {
-    title:'инженер.rb', lang:'Ruby', path:'код/инженер.rb', hl:12,
-    lines:[
-      '<span class="kw">class</span> <span class="const">Engineer</span>',
-      '  <span class="const">BACKEND</span>  <span class="punct">= %i[</span><span class="sym">ruby rails python fastapi</span><span class="punct">]</span>',
-      '  <span class="const">FRONTEND</span> <span class="punct">= %i[</span><span class="sym">react typescript astro</span><span class="punct">]</span>',
-      '  <span class="const">INFRA</span>    <span class="punct">= %i[</span><span class="sym">linux docker ansible</span><span class="punct">]</span>',
-      '',
-      '  <span class="kw">attr_reader</span> <span class="sym">:name, :years, :rails_years, :focus</span>',
-      '',
-      '  <span class="kw">def</span> <span class="fun">initialize</span>',
-      '    <span class="field">@name</span>        <span class="punct">=</span> <span class="str">"Андрей Фролов"</span>',
-      '    <span class="field">@years</span>       <span class="punct">=</span> <span class="num">15</span>',
-      '    <span class="field">@rails_years</span> <span class="punct">=</span> <span class="num">7</span>',
-      '    <span class="field">@focus</span>       <span class="punct">= %i[</span><span class="sym">ai_agents rag evals</span><span class="punct">]</span>',
-      '  <span class="kw">end</span>',
-      '',
-      '  <span class="kw">def</span> <span class="fun">available?</span>',
-      '    <span class="kw">true</span>',
-      '  <span class="kw">end</span>',
-      '',
-      '  <span class="kw">def</span> <span class="fun">next_role</span>',
-      '    <span class="punct">{</span> <span class="sym">level:</span> <span class="sym">:senior</span><span class="punct">,</span> <span class="sym">format:</span> <span class="sym">:remote</span> <span class="punct">}</span>',
-      '  <span class="kw">end</span>',
-      '<span class="kw">end</span><span class="caret"></span>'
-    ]
+  'prod.log': {
+    title:'prod.log', lang:'Log', path:'старт/prod.log', md:`
+    <div class="md-doc">
+      <div class="hero-kicker"><span class="k-dot"></span>prod.log · Андрей Фролов · 15 лет в IT · Ruby on Rails + AI-системы</div>
+      <h1>AI-продукты и бэкенд от архитектуры до продакшена</h1>
+      <p class="md-lead">15 лет в IT: 9 лет Unix/Linux-эксплуатация и мониторинг, 7 лет бэкенд на Ruby on Rails, последние 2 года — коммерческие AI-системы. Строю самодокументируемые системы: DDD, Docs-Driven Development, user stories, RSpec, граф знаний graphify. Изучаю архитектуры агентских систем: eval, runtime, harness, human-in-the-loop, самообучение и наблюдаемость в Langfuse.</p>
+
+      <div class="hero-stats">
+        <div class="hstat"><b>15 лет в IT</b><span>от админа до AI-архитектора</span></div>
+        <div class="hstat"><b>2 года в AI</b><span>LLM-harness, RAG, MCP, агентский runtime, eval — в продакшене</span></div>
+        <div class="hstat"><b>7 лет на Rails</b><span>продуктовый бэкенд, микросервисы, платежи, e-commerce</span></div>
+      </div>
+
+      <div class="md-sec"><b>01</b> Путь</div>
+      <div class="md-timeline">
+        <div class="md-tl"><div class="y">2009—11</div><div><b>Unix-администрирование</b><p>FreeBSD и Linux: серверы, Postfix, Samba, NFS, бэкапы, парк из 30 машин.</p></div></div>
+        <div class="md-tl"><div class="y">2012—18</div><div><b>Инфраструктура на всю Россию</b><p>ПМЭФ, ЕГЭ, «Веб-выборы 2012», видеонаблюдение, Zabbix, диагностика на Bash и Ruby.</p></div></div>
+        <div class="md-tl"><div class="y">2019—22</div><div><b>Разработка: PHP, Ruby, Rails, JS</b><p>ЦЭКИ → GeekBrains: продуктовый Rails-бэкенд, API, фоновые задачи, RSpec.</p></div></div>
+        <div class="md-tl"><div class="y">2022—23</div><div><b>Продуктовая разработка и CI/CD</b><p>Wavix: распил монолита на ~10 сервисов, Stripe, RabbitMQ, ClickHouse, деплой и эксплуатация.</p></div></div>
+        <div class="md-tl"><div class="y">2023—сейчас</div><div><b>AI-архитектура и разработка</b><p>Soulance OS, Hermes Agents, Market Pulse, Sitekit: LLM-harness, RAG, MCP, агентский runtime, eval и human-in-the-loop.</p></div></div>
+      </div>
+
+      <div class="md-sec"><b>02</b> Что ищу сейчас</div>
+      <p class="md-lead" style="margin-top:14px">Удалённая продуктовая команда. Роли: Senior / Lead AI Product Engineer, Senior Ruby on Rails, Founding Engineer. Зона ответственности — система целиком: доменная модель, архитектура, документация в коде, прод.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px">
+        <a class="md-link" href="#проекты/soulance-os.md" data-open="проекты/soulance-os.md">Начать с Soulance OS →</a>
+        <a class="md-link" href="#опыт/опыт.md" data-open="опыт/опыт.md">Опыт (2009—2026) →</a>
+        <a class="md-link" href="#связь/контакты.md" data-open="связь/контакты.md">Написать в Telegram →</a>
+      </div>
+    </div>`
   },
+
+  'проекты/soulance-os.md': storyDoc('проекты/soulance-os.md', 'Soulance OS',
+    'Платформа операционной работы компании на Ruby 4 / Rails: CRM, задачи, база знаний и AI-агенты в одном контуре. Вдвоём с партнёром за 3 месяца — от идеи до публичных десктоп-сборок под macOS, Windows и Linux.', [
+      {h:'Что сделано', p:[
+        'Звонок превращается в договорённости в CRM и задачи со ссылкой на разговор. Агенты работают с документами рядом с CRM, а не в отдельном чате.',
+        'Настройка агентов (права, инструменты, бюджет) отделена от рантайма Paperclip адаптером. Десктоп-сборки с автообновлением открыты: <a class="inline-ext" href="https://github.com/Andrew-Jahn/soulance-os-releases/releases" target="_blank" rel="noopener">github.com/Andrew-Jahn/soulance-os-releases ↗</a>.'
+      ]},
+      {h:'Фоновая обработка запусков', p:[
+        'О конце запуска платформа узнаёт из события доски (AgentRunEventJob), страховка — периодический опрос (AgentsJournalJob). Сериализация per-client в Solid Queue: событие одной компании не ждёт остальных. Ошибки доски и публикации уходят в retry_on с полиномиальной паузой.',
+        'Журнал исхода и сданный результат разделены. Если агент завершился без work product, витрина показывает «результат не сдан»; автоподмена результата текстом summary удалена.'
+      ]},
+      {type:'code', code:`<span class="c-dim"># platform/app/jobs/agent_run_event_job.rb (реальный фрагмент)</span>
+<span class="c-kw">class</span> AgentRunEventJob &lt; ApplicationJob
+  <span class="c-dim"># Событие клиента Б не ждёт свип чужих компаний</span>
+  limits_concurrency to: <span class="c-warn">1</span>,
+    key: -&gt;(client_id, *_rest) { <span class="c-ok">"agents_journal:#{client_id}"</span> },
+    duration: <span class="c-warn">10</span>.minutes
+  retry_on Board::Error, Docs::Publisher::Error,
+    wait: :polynomially_longer, attempts: <span class="c-warn">5</span>
+
+  <span class="c-kw">def</span> <span class="c-fn">perform</span>(client_id, agent_id, run_id = <span class="c-kw">nil</span>)
+    client = ActsAsTenant.<span class="c-fn">without_tenant</span> { Client.<span class="c-fn">find_by</span>(id: client_id) } <span class="c-kw">or return</span>
+    ActsAsTenant.<span class="c-fn">with_tenant</span>(client) { Agents::AfterRun.<span class="c-fn">new</span>(...).<span class="c-fn">for_agent</span>(agent_id, run_id:) }
+  <span class="c-kw">end</span>
+<span class="c-kw">end</span>`, cap:'Per-client сериализация событий доски и страховки без блокировки соседних компаний'},
+      {h:'Облачные контейнеры и проверка прав на каждый push', p:'У сотрудника отдельный Docker-контейнер. Если доступ уже отозвали, а контейнер ещё открыт, сервер не полагается на старый логин — он проверяет права и адрес репозитория на каждый git fetch и git push и возвращает честный 403 с понятной причиной.'},
+      {h:'Стек', p:'Ruby 4.0.7, Ruby on Rails, PostgreSQL, Redis, Solid Queue, Docker, Ansible, MCP, LiteLLM.'}
+    ], 'инженерия/архитектура.md'),
+
+  'инженерия/архитектура.md': storyDoc('инженерия/архитектура.md', 'Подход к архитектуре',
+    'Архитектуру строю от домена: сначала язык и границы, затем бизнес-процессы, потом сервисы и фоновые контуры. Основа — DDD, Docs-Driven Development и user stories.', [
+      {h:'Словарь и границы (DDD)', p:[
+        'Одно понятие — одно имя. Общий словарь лежит в GLOSSARY.md, синонимы вроде tenant вместо company блокируются правилом ast-grep в CI. Границы модулей проверяет easement.',
+        'Границы контекстов задаю явно: что относится к домену, что к интеграции, что к представлению. Модели знают только свои данные и правила.'
+      ]},
+      {h:'Процессы и сервисы под них', p:[
+        'Сначала описываю процесс и фиксирую критерии приёмки в user story рядом с кодом (Docs-Driven Development). Под каждый процесс — один сценарий, который собирает шаги из атомарных доменных операций.',
+        'Модель отвечает за данные и связи, процесс — за сценарий, сервис — за атомарную операцию, query — за сложное чтение. Новые сценарии собираются из готовых шагов и не ломают старые. Отдельный сервис выделяю, когда нужен независимый релиз, масштабирование или изоляция сбоев — как при распиле монолита Wavix примерно на 10 сервисов.'
+      ]},
+      {h:'Самодокументируемые системы', p:[
+        'Документация живёт рядом с кодом и не расходится с ним. User story задаёт смысл и критерии приёмки, спецификация и ADR фиксируют контракты, RSpec проверяет поведение как исполняемую документацию.',
+        'Поверх документации и кода собран граф знаний graphify: по нему и человек, и агент находят нужные файлы, утверждения и навыки до начала работы.'
+      ]},
+      {type:'code', code:`<span class="c-dim"># Docs-Driven Development: от user story до графа знаний</span>
+docs/lab/development/user_stories/&lt;эпик&gt;/&lt;номер&gt;-&lt;название&gt;.md
+  → смысл, границы и критерии приёмки (статус planned)
+код + RSpec
+  → поведение как исполняемая документация
+graphify query "&lt;вопрос задачи&gt;"
+  → граф знаний: файлы, утверждения, навыки`, cap:'Цикл, который читают и люди, и агенты'},
+      {type:'code', code:`<span class="c-dim"># Структура домена в «Пятачке» (Rails 8): доменные подпапки в стандартных каталогах</span>
+app/
+├── models/       <span class="c-dim"># ActiveRecord: ассоциации, валидации, enum, простые скоупы</span>
+├── processes/    <span class="c-dim"># бизнес-сценарии: Ordering::PlaceOrderProcess</span>
+├── services/     <span class="c-dim"># атомарные операции: Ordering::CalculateTotalsService</span>
+├── queries/      <span class="c-dim"># read-only выборки: Locations::ActiveSpotsQuery</span>
+└── lib/result.rb <span class="c-dim"># единый результат операции: Result.ok / Result.fail</span>`, cap:'Домен как подпапки внутри стандартных каталогов Rails — без отдельной папки domains'},
+      {h:'Детерминированные значения', p:'Решения о правах, статусах и переходах принимаются по явным доменным фактам и контрактам, а не по эвристикам вроде поиска слов в тексте. Статусы и переходы описаны явно, состояние определяется данными, повторный вызов с теми же входами даёт тот же результат.'},
+      {h:'Что уходит в фон', p:'По каждому процессу отделяю синхронную часть от фоновой. В фон уходят события, опросы, сверки, уведомления и тяжёлые интеграции. Фоновая работа идемпотентна, ограничена по параллельности и оставляет наблюдаемый след: статус, журнал, ретраи.'},
+      {h:'Агентские системы: harness, runtime, eval', p:'Разделяю три слоя: harness — детерминированная обвязка вокруг модели (инструменты, валидация схем, права, подтверждения), runtime — исполнение и изоляция запусков (очереди, worktree, лимиты, ретраи), eval — проверка качества на наборах кейсов, human-in-the-loop и цикл самообучения на ошибках. Трассировку запросов и версий промптов собираю в Langfuse.'},
+      {h:'Конкурентность как инвариант', p:'Изоляцию важных инвариантов переношу в инфраструктуру: транзакции, блокировки строк, идемпотентные ключи и изолированные рабочие деревья. Пример из Soulance OS: параллельные агенты работают в отдельных git worktree, публикация в main идёт только fast-forward от актуальной базы — устаревший коммит отклоняется с ConflictError.'}
+    ], 'инженерия/ai-native.md'),
+
+  'инженерия/ai-native.md': storyDoc('инженерия/ai-native.md', 'Docs-first',
+    'Разработка идёт от наблюдаемого поведения и короткого контракта у владельца, а не от трёх пересказов одной задачи. Проверяемое вынесено в машинные гейты, требующее суждения — на ревью.', [
+      {h:'Контракт поведения', p:[
+        'Для интерфейса поведение показывается живым компонентом и его состояниями. Невидимые условия — владелец данных, операция, права, версия, ошибки и повторы — и приёмка «действие → ожидаемый результат → проверка» записываются один раз у владельца, без пересказа экрана.',
+        'Одна работа — одна проверяемая способность или небольшой связанный набор условий. До кода фиксируются наблюдаемый дефект, ожидаемое изменение, место в архитектуре, способ проверки, границы и бюджет вызовов.'
+      ]},
+      {h:'Гейты', p:'Проверки собраны в единую команду ./deploy check (mise check). Старые долги закрыты baseline: новые нарушения падают, протухшие записи baseline тоже требуют чистки.', list:[
+        '<b>Ruby / Rails:</b> RuboCop, strong_migrations, database_consistency, easement и ast-grep по запрещённым терминам GLOSSARY.md.',
+        '<b>TypeScript:</b> oxlint, tsc --noEmit, vitest, Knip (мёртвый код и лишние зависимости).',
+        '<b>Docs и AI-конфиги:</b> docs-check, verify-docs-specs, openspec validate, rumdl, lychee, agnix.',
+        '<b>Общее:</b> betterleaks (секреты), typos (опечатки), jactionlint (GitHub Actions).'
+      ]},
+      {h:'Правила', p:'Замечание на ревью повторилось — правило формулируется однозначно, получает инструмент (ast-grep, easement, кастомный линтер) или закрывается baseline, демонстрируется падающим и уходит в хук и CI. После этого правило убирается из AGENTS.md: источник правды — исполняемая проверка.'},
+      {type:'code', code:`<span class="c-dim"># Минимум контракта поведения у владельца (Projects/soulance-docs)</span>
+Польза и вход: кто, в контексте какого объекта, что получает
+UI:            компонент/preview и выбранные поверхности
+Невидимое:     владелец данных, операция, права, версия, ошибки/повторы
+Приёмка:       действие → ожидаемый результат → проверка/свидетельство`, cap:'UI показывает сценарий; невидимые условия и приёмка живут в одном контракте'},
+      {h:'Граф знаний', p:'Граф кода на graphify — снимок для навигации по архитектуре: query/path/explain/affected отвечают без вызова LLM и экономят токены. Граф доки собирается детерминированно из frontmatter и markdown-ссылок и всегда свежий. Оба графа — навигация, а не источник правды: точные тексты сверяются с файлом.'},
+      {h:'Цикл работы', p:'Сверить базу и контракт → дизайн-гейт (первопричина вместо симптома, для нетривиального — два варианта с trade-offs, что не входит в объём) → tracer bullet → реализация → гейты и независимое ревью → PR. Выпуск и установка фиксируются отдельно в updates: одна запись на изменение связывает ТЗ, контракт, код, проверки и решение; сборка не доказывает установку.'},
+      {h:'Цикл AI', p:'Для доработок AI отдельный порядок: наблюдение → диагноз → проверенное изменение → подтверждённое применение. Уровни «доступно», «выбрано», «доставлено», «выполнено» и «свойство подтверждено» различаются явно.'}
+    ], 'проекты/hermes-agents.md'),
+
+  'проекты/hermes-agents.md': storyDoc('проекты/hermes-agents.md', 'Hermes Agents',
+    'Ассистент для руководителя проектного бюро: Telegram, веб-кабинет, версии договоров PDF/DOCX и договорённости встреч в одном контуре.', [
+      {h:'Что решает', p:'Документы больше не расползаются по папкам в версиях v2_final_new.docx. Проекты, этапы, участники, закупки и взаиморасчёты лежат в одном месте, чат в Telegram и кабинет делят контекст.'},
+      {h:'Стек и интерфейсы', p:'Связка aiogram + FastAPI + React/TypeScript. Открытая карточка проекта задаёт контекст и в Telegram, и в веб-кабинете.'},
+      {h:'Сверка редакций и цитаты встреч', p:'Сравнение версий PDF/DOCX по пунктам. Подтверждённая договорённость хранит ссылку на фрагмент расшифровки созвона. Поиск по документам гибридный (полнотекст + pgvector + RRF k=60), ответы с первоисточниками.'},
+      {type:'code', code:`<span class="c-dim">[tg-&gt;web]</span> открыта карточка #418 (ООО «Вектор»), контекст привязан
+<span class="c-fn">[rag]</span>     diff PDF v2 vs v3 -&gt; п. 4.2: срок оплаты изменён с 10 на 20 дней
+<span class="c-warn">[quote]</span>   созвон 14.10, 18:42 -&gt; «переносим оплату на 20 дней после акта»
+<span class="c-ok">[eval]</span>    cross-project leakage check -&gt; PASS (0 фактов из проекта #9)`, cap:'Рабочий сценарий сверки договора с привязкой к расшифровке созвона'},
+      {h:'Границы и доступ', p:'Модель не пишет в БД напрямую: предлагает план, сервер валидирует схему и права, запись ждёт подтверждения человека (llm-harness.md).'},
+      {h:'Стек', p:'Python, FastAPI, Pydantic, aiogram, PostgreSQL + pgvector, SQLite, React, TypeScript, Docker, pytest, Playwright.'}
+    ], 'инженерия/llm-harness.md'),
+
+  'инженерия/llm-harness.md': storyDoc('инженерия/llm-harness.md', 'Архитектура harness: система вокруг модели',
+    'В Hermes Agents harness — это полноценная архитектура, а не обёртка над LLM: тонкие каналы, DDD-ядро, контракт хода, валидация схем, подтверждение человеком, память, MCP, песочница и eval-контур. Модель здесь — один из компонентов с ограниченными правами.', [
+      {h:'Три слоя обработки запроса', p:'Первый слой — детерминированный fast-path за 50–100 мс: регулярные команды (задачи, напоминания, заметки) и прямые вызовы API без LLM. Второй — агентный интеллект: LLM, Pydantic-схемы инструментов и автоисправление ошибок. Третий — двухфазный коммит и UI: подтверждение действий, Telegram Mini App, эхо распознавания голоса.'},
+      {h:'Каналы и ядро (DDD)', p:'Telegram (aiogram) и Web/TMA (FastAPI) — тонкие адаптеры без бизнес-логики. Всё сходится в универсальное ядро src/core/: TurnCycle, ModuleRouter, IntentPlanner, EvidenceComposer, Memory OS, MCP-клиент, песочница и проактивность. Ядро не импортирует domains/, bot/ и api/ — граница закреплена AST-тестом.'},
+      {h:'Подключаемые модули и домены', p:'Возможности собираются в профиль компании: универсальные модули (personal, sandbox, crm_twenty, MCP) и вертикальные домены (domains/mors — проекты, документы, сметы, офис). Один образ обслуживает несколько компаний в отдельных контейнерах; у компании свои данные, права, бюджет и ревизия профиля.'},
+      {h:'Контракт хода и подтверждение', p:'Каждый вход сходится в TurnRequest (surface, person, thread, scope, selected_record, screen_context). ModuleRouter сужает каталог до 1–3 релевантных модулей. Модель возвращает план через инструмент propose_plan со строгими Pydantic-схемами (extra="forbid"). Код проверяет схему, права и привязку к карточке, а запись ждёт подтверждения в локальном PendingOutbox компании с TTL и expected_binding. При сбоях шлюза — cooldown 120 секунд и PlannerUnavailable.'},
+      {type:'code', code:`<span class="c-dim"># harness/src/core/semantic_turn/planner.py + company_confirmations.py</span>
+TOOL_NAME = <span class="c-ok">"propose_plan"</span>          <span class="c-dim"># схема на стороне провайдера, без парсинга прозы</span>
+FAILURES_BEFORE_COOLDOWN = <span class="c-warn">2</span>        <span class="c-dim"># 2 таймаута шлюза -&gt; cooldown 120s + PlannerUnavailable</span>
+
+<span class="c-kw">class</span> InspectActionInput(BaseModel):
+    model_config = ConfigDict(extra=<span class="c-ok">"forbid"</span>, str_strip_whitespace=<span class="c-kw">True</span>)
+    query: str = Field(min_length=<span class="c-warn">1</span>, max_length=<span class="c-warn">120</span>)
+
+<span class="c-kw">def</span> <span class="c-fn">store_company_proposal</span>(runtime, token: str, payload: Mapping) -&gt; bool:
+    outbox = PendingOutbox(company_database(runtime.directory, <span class="c-ok">"bot_state.db"</span>))
+    <span class="c-kw">return</span> outbox.<span class="c-fn">put_if_absent</span>(EDIT, token, dict(payload), TTL)`, cap:'Реальные границы из Hermes: строгий Pydantic, cooldown шлюза и изолированный PendingOutbox'},
+      {h:'Память, инструменты и эксплуатация', p:'Memory OS: Core RAM, битемпоральный граф, векторный поиск и ночной Dreaming. Проактивность двухфазная: сначала бесплатный Python-детектор, LLM вызывается только при аномалии или сроке. MCP-клиент без состояния, Python-песочница для расчётов. Модели идут через LiteLLM-шлюз с виртуальным токеном и лимитом бюджета на клиента; контейнеры изолированы по сети, данным и лимитам.'},
+      {h:'Evals и quality gate', p:'Регрессионный сьют на реальных данных и моделях (~35 кейсов): Telegram, голос, память между тредами, экспорт DOCX/XLSX, попытки prompt-injection и запись без HITL-подтверждения. Плюс AST-тесты архитектурных границ, pytest и Playwright E2E по офису.'}
+    ], 'проекты/market-pulse.md'),
+
+  'проекты/market-pulse.md': storyDoc('проекты/market-pulse.md', 'Market Pulse',
+    'Свой e-commerce проект: два магазина на Wildberries и Ozon, 30–40 SKU, один менеджер. Задача — убрать ручной свод остатков из двух кабинетов и управление ставками вслепую.', [
+      {h:'Что сделано', p:'Единое приложение на Rails: заказы, остатки, логистика, юнит-экономика и подготовка карточек. Ежедневные рекомендации CatBoost (CatboostRecommendation): ставки, склады, тип рекламы и прогноз прибыли по приоритетам profit, sales_speed, conversion, roas, cpa.'},
+      {h:'API маркетплейсов', p:'Ставки переведены с /adv/v0/bids на /api/advert/v1/bids и auction/nms. Сбор переключён на вчерашний день: текущие сутки WB отдаёт обрывками. Массовый съём поисковых запросов разнесён по очередям Sidekiq из-за 429.'},
+      {type:'note', text:'<b>Результат:</b> один менеджер ведёт оба магазина на WB и Ozon — закупки, ставки и карточки в одном месте, без второго сотрудника и ручных таблиц.'},
+      {h:'Стек', p:'Ruby on Rails, PostgreSQL, Sidekiq, Hotwire, Python, CatBoost, API Wildberries и Ozon.'}
+    ], 'проекты/отвечатор.md'),
+
+  'проекты/отвечатор.md': storyDoc('проекты/отвечатор.md', 'Отвечатор 2.0',
+    'Автоответы на отзывы и вопросы покупателей. Запрос приходит точным артикулом или своими словами — поиск должен работать в обоих случаях.', [
+      {h:'Поиск в одном SQL', p:'Search::RrfSearch сводит три сигнала: полнотекст (to_tsvector ru_unaccent), триграммы pg_trgm (опечатки и артикулы) и pgvector поверх лексического пула. Негативные маркеры отсекаются фильтром neg_ids, результаты объединяются через RRF.'},
+      {type:'note', text:'<b>От чего отказался:</b> от отдельной векторной БД и синхронизации индексов. На каталоге магазинов PostgreSQL держит FTS, pg_trgm и pgvector в одном месте.'},
+      {type:'code', code:`<span class="c-dim">-- mpulse_feedbacks/app/services/search/rrf_search.rb (реальный SQL)</span>
+<span class="c-kw">WITH</span> fts <span class="c-kw">AS</span> (
+  <span class="c-kw">SELECT</span> id, <span class="c-warn">1.0</span>/(<span class="c-warn">60</span> + <span class="c-fn">ROW_NUMBER</span>() <span class="c-kw">OVER</span> (
+    <span class="c-kw">ORDER BY</span> ts_rank_cd(to_tsvector(<span class="c-ok">'ru_unaccent'</span>, text_norm),
+                        plainto_tsquery(<span class="c-ok">'ru_unaccent'</span>, :q)) <span class="c-kw">DESC</span>)) <span class="c-kw">AS</span> r
+  <span class="c-kw">FROM</span> feedback_snippets <span class="c-kw">WHERE</span> product_id = :pid <span class="c-kw">LIMIT</span> <span class="c-warn">200</span>
+),
+trgm <span class="c-kw">AS</span> (
+  <span class="c-kw">SELECT</span> id, <span class="c-warn">1.0</span>/(<span class="c-warn">60</span> + <span class="c-fn">ROW_NUMBER</span>() <span class="c-kw">OVER</span> (<span class="c-kw">ORDER BY</span> similarity(text_norm, :q) <span class="c-kw">DESC</span>)) <span class="c-kw">AS</span> r
+  <span class="c-kw">FROM</span> feedback_snippets <span class="c-kw">WHERE</span> product_id = :pid <span class="c-kw">AND</span> similarity(text_norm, :q) &gt;= :min_trgm <span class="c-kw">LIMIT</span> <span class="c-warn">200</span>
+),
+lex <span class="c-kw">AS</span> (<span class="c-kw">SELECT</span> id, r <span class="c-kw">FROM</span> fts <span class="c-kw">UNION ALL</span> <span class="c-kw">SELECT</span> id, r <span class="c-kw">FROM</span> trgm),
+dense <span class="c-kw">AS</span> (
+  <span class="c-kw">SELECT</span> s.id, <span class="c-warn">1.0</span>/(<span class="c-warn">60</span> + <span class="c-fn">ROW_NUMBER</span>() <span class="c-kw">OVER</span> (<span class="c-kw">ORDER BY</span> s.embedding &lt;=&gt; :qvec)) <span class="c-kw">AS</span> r
+  <span class="c-kw">FROM</span> feedback_snippets s <span class="c-kw">WHERE</span> s.id <span class="c-kw">IN</span> (<span class="c-kw">SELECT</span> id <span class="c-kw">FROM</span> lex) <span class="c-kw">LIMIT</span> <span class="c-warn">200</span>
+),
+rrf <span class="c-kw">AS</span> (<span class="c-kw">SELECT</span> id, <span class="c-fn">SUM</span>(r) <span class="c-kw">AS</span> score <span class="c-kw">FROM</span> (<span class="c-kw">SELECT</span> * <span class="c-kw">FROM</span> dense <span class="c-kw">UNION ALL</span> <span class="c-kw">SELECT</span> * <span class="c-kw">FROM</span> lex) t <span class="c-kw">GROUP BY</span> id)
+<span class="c-kw">SELECT</span> s.id, <span class="c-warn">0.5</span>*(<span class="c-warn">1</span> - (s.embedding &lt;=&gt; :qvec)) + <span class="c-warn">0.5</span>*rrf.score <span class="c-kw">AS</span> final_score
+<span class="c-kw">FROM</span> rrf <span class="c-kw">JOIN</span> feedback_snippets s <span class="c-kw">USING</span>(id) <span class="c-kw">ORDER BY</span> final_score <span class="c-kw">DESC LIMIT</span> <span class="c-warn">5</span>;`, cap:'Три сигнала (FTS ru_unaccent + pg_trgm + pgvector) и RRF одним запросом в PostgreSQL'},
+      {h:'Стек', p:'Ruby on Rails, PostgreSQL, pgvector, pg_trgm, RAG, LLM API.'}
+    ], 'проекты/sitekit.md'),
+
+  'проекты/sitekit.md': storyDoc('проекты/sitekit.md', 'AiCeh / Sitekit',
+    'Платформа сайтов и контента AiCeh: админка, MCP-сервер, агентские смены и статика клиентских сайтов. Десятки сайтов обновляются системно, превью проверяется на стенде, прод-деплой идёт только по команде человека.', [
+      {h:'Как устроено', p:'kitchen/ на Ruby 4.0.7 и Rails 8: админка, MCP-сервер, Solid Queue с расписанием и SQLite в одном процессе. Клиентская статика — Astro. zavod/ — исполнитель агентских смен. Деплой — Ansible и systemd; демо-стенд и прод разделены, артефакты демо на боевой домен не попадают.'},
+      {type:'code', code:`<span class="c-fn">[mcp]</span>     агент забрал бриф из kitchen/ (Rails 8, Ruby 4.0.7)
+<span class="c-ok">[preview]</span> статика Astro собрана на стенде и проверена руками
+<span class="c-warn">[gate]</span>    выкладка на прод только по явному «заливай» (без демо-хвостов)`, cap:'Агент собирает и проверяет на стенде, человек решает, когда катить в прод'},
+      {h:'Стек', p:'Ruby 4.0.7, Rails 8, Astro, SQLite, Solid Queue, MCP, Ansible.'}
+    ], 'опыт/опыт.md'),
 
   'опыт/опыт.md': { title:'опыт.md', lang:'Markdown', path:'опыт/опыт.md', md:`
     <div class="md-doc">
-
-      <h1>Опыт</h1>
-      <p class="md-lead">Начинал с администрирования FreeBSD и Linux. Ещё системным администратором писал на Ruby утилиты для мониторинга. С 2019 года разрабатываю веб-приложения на Rails. Сейчас проектирую сервисы для работы с AI-агентами.</p>
+      <h1>Опыт (2009 — 2026)</h1>
+      <p class="md-lead">9 лет Unix/Linux-эксплуатация, 7 лет бэкенда на Ruby on Rails, 2 года коммерческих AI-продуктов и агентских систем.</p>
       <div class="md-xp">
 
         <div class="xp live">
-          <div class="yr"><b>август 2023 — сейчас</b></div>
+          <div class="yr"><b>2023 — сейчас</b></div>
           <div class="body">
-            <div class="co">ИП · Независимая продуктовая разработка</div>
-            <div class="role">Senior Software Engineer / AI Product Engineer</div>
+            <div class="co">Продуктовая и контрактная разработка AI-систем</div>
+            <div class="role">AI Product Engineer / Senior Ruby on Rails Developer</div>
             <ul>
-              <li>Спроектировал архитектуру Soulance OS. На Rails разработал систему управления AI-агентами. Для параллельной работы с документами выделил каждому запуску отдельное рабочее дерево Git.</li>
-              <li>Вместе с партнёром развивал Soulance AI. В Soulance Docs мы описали, как ставить задачи агентам и проверять результат. Часть правил я перенёс в автоматические проверки кода.</li>
-              <li>Автоматизировал работу двух магазинов на Wildberries и Ozon. Один менеджер вёл оба магазина с общим оборотом 10 млн ₽ в месяц.</li>
-              <li>Для проектного бюро разрабатываю ассистента на Python и личный кабинет на React. Для клиентских сайтов создал Sitekit на Rails и Astro.</li>
+              <li><b>Soulance OS (3 мес):</b> Ruby 4 / Rails, публичные сборки macOS/Windows/Linux, git worktree (Docs::Harness), Solid Queue per-client локи, статические гейты в CI.</li>
+              <li><b>Hermes Agents (2 мес):</b> собственный LLM-harness на Python/FastAPI (propose_plan + Pydantic extra="forbid" + PendingOutbox), сравнение PDF/DOCX, Telegram + веб-кабинет на React.</li>
+              <li><b>Market Pulse + Отвечатор 2.0 (4 мес):</b> автоматизация двух магазинов WB и Ozon на одного менеджера: CatBoost-рекомендации, управление ставками и гибридный поиск (FTS + pg_trgm + pgvector + RRF).</li>
+              <li><b>Sitekit (3 мес):</b> Ruby 4.0.7 / Rails 8 + Astro + Solid Queue + MCP-сервер и контур агентских смен zavod/.</li>
+              <li><b>Дополнительно:</b> Telegram Mini App «Пятачок» (Rails 8, Hotwire, Solid Queue/Cable/Cache без Redis) и универсальный мониторинг Telegram-каналов с LLM-скорингом (tg-radar / ЛидоВоз).</li>
             </ul>
-            <a class="md-link" href="#проекты/soulance-os.md" data-open="проекты/soulance-os.md">Как устроена Soulance OS →</a>
-            <a class="md-link" href="#проекты/market-pulse.md" data-open="проекты/market-pulse.md">Как один менеджер вёл два магазина →</a>
+            <a class="md-link" href="#проекты/soulance-os.md" data-open="проекты/soulance-os.md">Внутрянка Soulance OS →</a>
+            <a class="md-link" href="#проекты/market-pulse.md" data-open="проекты/market-pulse.md">Кейс Market Pulse →</a>
           </div>
         </div>
 
         <div class="xp">
-          <div class="yr"><b>2022—23</b></div>
+          <div class="yr"><b>2022 — 23</b></div>
           <div class="body">
             <div class="co">Wavix <a class="ext" href="https://wavix.com/" target="_blank" rel="noopener">wavix.com ↗</a></div>
-            <div class="role">Инженер-разработчик · телеком</div>
+            <div class="role">Senior Backend Developer (Ruby on Rails) · телеком</div>
             <ul>
-              <li>Вместе с командой разделял монолит на сервисы. Создал шаблон сервиса на Sinatra и вынес бизнес-операции в отдельные классы (Service Objects).</li>
-              <li>Подключил разовые платежи и подписки через Stripe. Работал с очередями RabbitMQ, репликацией данных и аналитикой в ClickHouse.</li>
+              <li>Распилили монолит примерно на 10 независимых сервисов — платежи, подписки и аналитика перестали ждать релизов монолита.</li>
+              <li>Сделал единый шаблон микросервисов на Sinatra и вынес общую логику в Service Objects.</li>
+              <li>Собрал платёжный контур на Stripe (разовые оплаты, подписки, вебхуки) и аналитику через RabbitMQ, ClickHouse и Redis PUB/SUB.</li>
             </ul>
-            <div class="tags"><span class="pill">Sinatra</span><span class="pill">RabbitMQ</span><span class="pill">ClickHouse</span><span class="pill">Redis</span></div>
+            <div class="tags"><span class="pill">Ruby</span><span class="pill">Sinatra</span><span class="pill">Stripe</span><span class="pill">RabbitMQ</span><span class="pill">ClickHouse</span><span class="pill">Redis</span></div>
           </div>
         </div>
 
         <div class="xp">
-          <div class="yr"><b>2021—22</b></div>
+          <div class="yr"><b>2021 — 22</b></div>
           <div class="body">
             <div class="co">GeekBrains <a class="ext" href="https://gb.ru/" target="_blank" rel="noopener">gb.ru ↗</a></div>
-            <div class="role">Программист-разработчик · edtech</div>
+            <div class="role">Ruby on Rails Developer · edtech</div>
             <ul>
-              <li>Выделил часть бизнес-логики в отдельные операции на ActiveInteraction.</li>
-              <li>Оптимизировал фоновые задачи Sidekiq. Разрабатывал внутренние API и интеграции с внешними сервисами.</li>
+              <li>Перевёл legacy-процессы на явную процессную модель (ActiveInteraction): новые сценарии собираются из готовых шагов и не ломают старые.</li>
+              <li>Разобрал тяжёлые фоновые задачи в Sidekiq, собрал внутренний API для соседних продуктовых команд.</li>
             </ul>
-            <div class="tags"><span class="pill">Rails</span><span class="pill">Sidekiq</span><span class="pill">ActiveInteraction</span></div>
+            <div class="tags"><span class="pill">Rails</span><span class="pill">PostgreSQL</span><span class="pill">Sidekiq</span><span class="pill">ActiveInteraction</span><span class="pill">RSpec</span></div>
           </div>
         </div>
 
         <div class="xp">
-          <div class="yr"><b>2019—21</b></div>
+          <div class="yr"><b>2019 — 21</b></div>
           <div class="body">
             <div class="co">ЦЭКИ <a class="ext" href="https://ceki.ru/" target="_blank" rel="noopener">ceki.ru ↗</a></div>
-            <div class="role">Программист-разработчик · госзакупки</div>
+            <div class="role">Ruby on Rails Developer · госзакупки</div>
             <ul>
-              <li>Разрабатывал портал госзакупок на Rails 5. Работал над разграничением прав по ролям, согласованием документов и выгрузкой данных.</li>
+              <li>Разработка и поддержка портала госзакупок на Rails 5: ролевая модель (Devise + Pundit), согласования (AASM), фоновые задачи (Resque), PDF/XLSX, тесты на RSpec и Capybara.</li>
             </ul>
-            <div class="tags"><span class="pill">Rails</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span><span class="pill">RSpec</span></div>
+            <div class="tags"><span class="pill">Rails 5</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span><span class="pill">Pundit</span><span class="pill">RSpec</span></div>
           </div>
         </div>
 
         <div class="xp">
-          <div class="yr"><b>2012—18</b></div>
+          <div class="yr"><b>2012 — 18</b></div>
           <div class="body">
             <div class="co">Группа Цифровой Октябрь <a class="ext" href="https://digitaloctober.ru/" target="_blank" rel="noopener">digitaloctober.ru ↗</a></div>
             <div class="role">Системный администратор Unix · инфраструктура</div>
             <ul>
-              <li>Поддерживал инфраструктуру видеонаблюдения на ПМЭФ, ЕГЭ и в проекте «Веб-выборы».</li>
-              <li>Настраивал мониторинг в Zabbix, писал утилиты на Bash и Ruby для анализа работы сервисов.</li>
+              <li>Инфраструктура федерального масштаба: ПМЭФ, ЕГЭ, «Веб-выборы 2012».</li>
+              <li>Диагностика комплексов видеонаблюдения на Bash и Ruby, разбор инцидентов, мониторинг в Zabbix.</li>
             </ul>
             <div class="tags"><span class="pill">Linux</span><span class="pill">Zabbix</span><span class="pill">Bash</span><span class="pill">Ruby</span></div>
           </div>
         </div>
 
         <div class="xp">
-          <div class="yr"><b>2009—11</b></div>
+          <div class="yr"><b>2009 — 11</b></div>
           <div class="body">
             <div class="co">АСК Юнион <a class="ext" href="http://www.askunion.ru" target="_blank" rel="noopener">askunion.ru ↗</a></div>
-            <div class="role">Системный администратор</div>
+            <div class="role">Системный администратор FreeBSD</div>
             <ul>
-              <li>Администрировал веб-сервер, почту и файловый сервер на FreeBSD. Отвечал за резервное копирование на 30 машинах.</li>
+              <li>Серверы FreeBSD (Apache, Postfix, Samba, NFS, rsync-бэкапы) и парк из 30 машин.</li>
             </ul>
             <div class="tags"><span class="pill">FreeBSD</span><span class="pill">Postfix</span><span class="pill">Samba</span></div>
           </div>
         </div>
 
       </div>
+      <div style="margin-top:32px">
+        <a class="md-link" href="#связь/контакты.md" data-open="связь/контакты.md">Открыт к удалённым ролям Senior / Lead AI Product Engineer — написать в Telegram →</a>
+      </div>
     </div>` },
 
-  'опыт/компетенции.md': article('опыт/компетенции.md', 'Компетенции',
-    '15 лет в IT. Начинал системным администратором Unix, семь лет разрабатываю приложения на Ruby on Rails. В Soulance OS спроектировал архитектуру платформы и разработал среду для запуска AI-агентов.', [
-      ['AI-агенты · Soulance OS', 'Для каждого агента можно задать права, доступные инструменты и бюджет. Чтобы несколько агентов могли параллельно править документы, я выделил каждому запуску отдельный Git worktree. Если за это время основная ветка изменилась, система отклоняет публикацию.'],
-      ['Организация разработки · Soulance Docs', 'Вместе с командой выстроил процесс разработки в Soulance Docs. В ТЗ фиксируем, как должна вести себя система, какой компонент за это отвечает и как проверить результат. Например, в тесте два агента начинают с одной версии документа. Проверяем, что второй не затрёт правки первого.'],
-      ['Бэкенд · Ruby on Rails и Python', 'На Rails интегрировал платежи Stripe, запускал фоновые задачи через Sidekiq и настраивал обмен сообщениями через RabbitMQ. На Python и FastAPI разрабатываю ассистента проектного бюро. Аргументы вызовов инструментов проверяю через Pydantic.'],
-      ['Фронтенд · React и TypeScript', 'На React и TypeScript разрабатываю личный кабинет проектного бюро. Для клиентских сайтов использую Astro. Пользовательские сценарии проверяю в Playwright.'],
-      ['Инфраструктура · Linux, Docker и Ansible', 'Работал с системами видеонаблюдения на ПМЭФ и ЕГЭ. Настраивал мониторинг в Zabbix, писал утилиты на Bash и Ruby. Сейчас разворачиваю приложения на Linux с помощью Docker и Ansible.'],
-      ['Данные и тестирование', 'Для хранения и аналитики использовал PostgreSQL, Redis и ClickHouse. На Ruby пишу тесты в RSpec и Minitest, на Python использую pytest.'],
-      ['Английский', 'B2.']
-    ], 'инженерия/ai-native.md'),
+  'опыт/компетенции.md': { title:'компетенции.md', lang:'Markdown', path:'опыт/компетенции.md', md:`
+    <div class="md-doc">
+      <h1>Компетенции</h1>
+      <p class="md-lead">Бэкенд на Rails, AI-слой в продакшене, Unix-фундамент.</p>
 
-  'проекты/soulance-os.md': article('проекты/soulance-os.md', 'Soulance OS',
-    'Спроектировал архитектуру Soulance OS и связал AI-агентов с CRM, трекером задач и документами компании. Например, после звонка команда может сохранить договорённости в CRM и поставить задачи со ссылкой на разговор.', [
-      ['Управление агентами', 'В Rails я разделил настройку агентов и выполнение задач. Права, инструменты и бюджет каждого агента задаются в Soulance OS. За запуск отвечает Paperclip, который я подключил через адаптер. Над Soulance AI работал вместе с партнёром.'],
-      ['Если уведомление потерялось', 'Обычно Paperclip сообщает платформе, что агент закончил работу. На случай пропуска я добавил периодическую сверку. Если уведомление и сверка приходят одновременно, блокировка строки в PostgreSQL не даёт записать один запуск дважды. В журнале видны итог, расход токенов и стоимость.'],
-      ['Облачные рабочие места · Docker', 'Личное рабочее место сотрудника в облаке запускается в отдельном Docker-контейнере. При каждом git fetch и git push сервер проверяет адрес репозитория и текущие права сотрудника.'],
-      ['Параллельная работа · Git', 'Каждый запуск агента получает отдельный Git worktree. Если два агента правят один документ, они видят только свои изменения. Как при публикации сохранить правки первого агента, разбираю на следующей странице.'],
-      ['Стек', 'Ruby on Rails, PostgreSQL, Redis, Docker, Ansible, MCP.']
-    ], 'инженерия/архитектура.md'),
+      <div class="md-sec"><b>01</b> Бэкенд · Ruby on Rails</div>
+      <pre class="artifact"><span class="c-kw">[stack]</span>    Ruby 4 / Rails 5–8 · Sinatra · Service Objects · ActiveInteraction · Pundit · AASM
+<span class="c-kw">[arch]</span>     DDD и Bounded Contexts · Docs-first · ADR · graphify · распил монолита
+<span class="c-kw">[data]</span>     PostgreSQL (pgvector, pg_trgm, блокировки) · Solid Queue · Sidekiq · RabbitMQ · ClickHouse · Redis
+<span class="c-kw">[integ]</span>    Stripe · API Wildberries и Ozon
+<span class="c-kw">[tests]</span>    RSpec · Minitest</pre>
 
-  'проекты/hermes-agents.md': article('проекты/hermes-agents.md', 'Hermes Agents',
-    'Для руководителя проектного бюро разрабатываю систему управления проектами и документами с персональным бизнес-ассистентом. Сейчас работаю с одним пользователем и разбираю вместе с ним его повседневные задачи.', [
-      ['Начать в Telegram, продолжить в кабинете', 'У чата и веб-приложения общая история. Когда руководитель открывает карточку контрагента, ассистент получает контекст экрана. Можно уточнить детали прямо в чате, не переписывая название компании.'],
-      ['Проекты и документы', 'В кабинете связал проекты с участниками, задачами, документами и взаиморасчётами. Добавил сравнение редакций и работу с PDF и DOCX. При подтверждении договорённости сохраняется связь с фрагментом расшифровки встречи.'],
-      ['Что проверяю сейчас', 'Может ли ассистент найти обязанность в документе, показать пункт по запросу и ответить на тот же вопрос по другому проекту, не перенеся в него факты из первого.'],
-      ['Стек', 'Python, FastAPI, Pydantic, aiogram, SQLite, React, TypeScript, pytest, Playwright.']
-    ], 'инженерия/llm-harness.md'),
+      <div class="md-sec"><b>02</b> AI-слой · агенты, RAG, MCP</div>
+      <pre class="artifact"><span class="c-kw">[agents]</span>   harness / runtime / eval · Python · FastAPI · Pydantic · propose_plan · PendingOutbox · MCP · git worktree
+<span class="c-kw">[rag]</span>      FTS ru_unaccent + pg_trgm + pgvector + RRF · раздельные eval-тесты · Langfuse · human-in-the-loop
+<span class="c-kw">[models]</span>   Claude · DeepSeek · Gemini · YandexGPT · LiteLLM / OpenRouter · учёт токенов и стоимости</pre>
 
-  'проекты/market-pulse.md': article('проекты/market-pulse.md', 'Market Pulse',
-    'Один менеджер вёл два магазина на Wildberries и Ozon. Их общий оборот составлял 10 млн ₽ в месяц. В ассортименте было 30–40 товаров, в день поступало до 50 заказов.', [
-      ['С чего начали', 'В собственном бизнесе я отвечал за IT. Вместе с партнёром разобрал рабочий день менеджера. Чтобы понять, когда заказывать следующую партию, приходилось сверять продажи, остатки и поставки в разных кабинетах.'],
-      ['Как планировали закупки', 'Я собрал данные площадок в одном сервисе. Менеджер мог посмотреть динамику заказов, остатки и ожидаемые поставки. Добавил прогнозы продаж, расчёт экономики товара и планирование закупок с учётом логистики.'],
-      ['На что уходил рекламный бюджет', 'При расходах 200–300 тыс. ₽ в месяц нужно было видеть, какие запросы приводят к заказам. Я связал аналитику запросов с управлением ставками и проверкой рекламных гипотез. Автоматизировал подготовку карточек товаров, включая генерацию изображений.'],
-      ['Стек', 'Ruby on Rails, PostgreSQL, Sidekiq, Python, CatBoost, API Wildberries и Ozon.']
-    ], 'проекты/отвечатор.md'),
+      <div class="md-sec"><b>03</b> Инфраструктура и CI/CD</div>
+      <pre class="artifact"><span class="c-kw">[infra]</span>    Linux · FreeBSD · Docker · Ansible · Kamal · systemd
+<span class="c-kw">[ci]</span>       GitLab CI · GitHub Actions · mise / ./deploy check · baseline новых правил
+<span class="c-kw">[monitor]</span>  Zabbix · логи · деградация и откат</pre>
 
-  'проекты/отвечатор.md': article('проекты/отвечатор.md', 'Отвечатор 2.0',
-    'Чтобы менеджер не искал заново ответ на каждый повторяющийся вопрос, я разработал отдельный сервис для отзывов и вопросов покупателей.', [
-      ['Почему понадобились два вида поиска', 'В запросе может встретиться точное название модели или описание товара своими словами. Текстовый поиск помогает с названиями и артикулами, векторный находит похожие по смыслу формулировки.'],
-      ['Как формируется ответ', 'Сервис ищет подходящие фрагменты в базе знаний о товарах. Реализовал объединение двух списков результатов по позициям с помощью Reciprocal Rank Fusion. Отобранные сведения служат контекстом для языковой модели.'],
-      ['Стек', 'Ruby on Rails, PostgreSQL, pgvector, RAG, LLM API.']
-    ], 'проекты/market-pulse.md'),
+      <div class="md-sec"><b>04</b> Фронтенд и E2E</div>
+      <pre class="artifact"><span class="c-kw">[ui]</span>       React · TypeScript · Hotwire · Astro
+<span class="c-kw">[e2e]</span>      Playwright · ручная проверка сценариев</pre>
 
-  'проекты/sitekit.md': article('проекты/sitekit.md', 'AiCeh / Sitekit',
-    'В AiCeh начинаем с вопроса, на каком этапе компания теряет потенциального покупателя. Вместе с клиентом разбираем путь от первого контакта до покупки и составляем карту роста.', [
-      ['От разбора к изменениям', 'В зависимости от задачи перерабатываю структуру сайта, визуальные материалы и страницы под поисковые запросы. Для работы с несколькими сайтами разработал Sitekit.'],
-      ['Общая редакция для человека и агента', 'В Kitchen на Rails находятся очередь тем, расписание и отчёты. Через MCP-сервер агенты работают с материалами сайта. Настроил подготовку публикаций, их выпуск и сбор данных для анализа.'],
-      ['Стек', 'Ruby 4, Rails 8, Astro, SQLite, Solid Queue, MCP, Ansible.']
-    ], 'инженерия/ai-native.md'),
+      <div class="md-sec"><b>05</b> Языки</div>
+      <pre class="artifact"><span class="c-kw">[lang]</span>     русский — родной · английский — B2</pre>
 
-  'инженерия/ai-native.md': article('инженерия/ai-native.md', 'Как я работаю с AI-агентами',
-    'В Soulance мы с партнёром ведём требования и архитектурные решения в Soulance Docs, а код храним в репозиториях компонентов. Я выстроил процесс, по которому ставлю задачи агентам и проверяю их работу.', [
-      ['Что поручаю агенту', 'Сначала описываю сценарий и решаю, где проверять каждое условие. Например, сотруднику закрыли доступ к документам, а его облачное рабочее место всё ещё открыто. При следующем запросе доступа к Git сервер должен вернуть 403 и объяснить причину отказа.'],
-      ['Как делю задачу', 'В этом примере один компонент проверяет права сотрудника и адрес репозитория. Другой переводит отказ в HTTP-ответ. По графам документации и кода нахожу связанные решения, файлы и тесты. Передаю их агенту вместе с критериями приёмки.'],
-      ['Какие правила проверяю автоматически', 'Часть словаря Soulance Docs я превратил в правила для ast-grep. Например, в новом Ruby-коде для компании используем Company. Если агент введёт Tenant, проверка укажет на ошибку. Для методов библиотеки acts_as_tenant я сделал исключение.'],
-      ['Что проверяю на ревью', 'Смотрю diff и читаю тесты. Например, если в тесте подставить готовый отказ, он проверит код 403 и текст ошибки. Решение о том, кому разрешён доступ, нужно проверить отдельно. Статические проверки запускаю через mise run check, полный прогон с тестовой базой — через mise run check-full.']
-    ], 'инженерия/архитектура.md'),
-
-  'инженерия/llm-harness.md': article('инженерия/llm-harness.md', 'Как ассистент меняет контакт',
-    'Что должно произойти между просьбой «Добавь ему телефон» и записью в базе? Для ассистента проектного бюро я разработал на Python собственный LLM-harness. На примере контакта покажу, где заканчивается работа модели.', [
-      ['О ком идёт речь', 'Кабинет сообщает, какая карточка открыта. Сервер проверяет доступ к записи и берёт имя из базы. Если карточка недоступна, она не попадает в контекст модели.'],
-      ['Что предлагает модель', 'Вместо команды в свободной форме модель вызывает инструмент propose_plan. Приложение проверяет структуру плана через Pydantic и сопоставляет действие с доступными инструментами.'],
-      ['Кто подтверждает запись', 'Пользователь видит предложение изменить контакт. Он может подтвердить или отменить правку. В тестах проверяю оба сценария и работу с контекстом диалога.'],
-      ['Как проверяю работу с документами', 'Отдельно проверяю извлечение текста, выбор источника и ответ модели по заданному фрагменту. Так можно отличить ошибку чтения файла от ситуации, когда ассистент выбрал документ другого проекта.']
-    ], 'проекты/hermes-agents.md'),
-
-  'инженерия/архитектура.md': article('инженерия/архитектура.md', 'Два агента, один документ',
-    'Два агента правят одну версию документа. Первый уже опубликовал изменения. Как не дать второму случайно их затереть?', [
-      ['Отдельная копия для каждого агента', 'В Soulance OS каждый агент получает своё рабочее дерево Git. Система запоминает исходную версию и удаляет временную копию после завершения работы.'],
-      ['Проверка перед публикацией', 'Если первый агент уже обновил ветку, система отклоняет публикацию второго. Его правки нужно сверить с новой версией документа.'],
-      ['Что проверяют тесты', 'Агенты не видят незавершённых правок друг друга. Устаревшая версия не попадает в основную ветку, пустые изменения не создают коммит.']
-    ], 'проекты/soulance-os.md'),
+      <a class="md-link" href="#связь/контакты.md" data-open="связь/контакты.md"><span>Дальше</span>связь/контакты.md →</a>
+    </div>` },
 
   'связь/контакты.md': { title:'контакты.md', lang:'Markdown', path:'связь/контакты.md', md:`
     <div class="md-doc">
       <h1>Контакты</h1>
+      <p class="md-lead">Telegram — быстрее всего. Открыт к удалённым ролям: AI Product Engineer, Senior Ruby on Rails, Founding Engineer.</p>
       <div class="md-contacts">
+        <a href="https://t.me/andrew_jahn" target="_blank" rel="noopener">
+          <span class="ci tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>
+          <span class="ct"><span class="k">telegram (быстрее всего)</span><span class="v">@andrew_jahn</span></span><span class="arr">↗</span></a>
+        <a href="https://github.com/Andrew-Jahn" target="_blank" rel="noopener">
+          <span class="ci mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+          <span class="ct"><span class="k">github</span><span class="v">github.com/Andrew-Jahn</span></span><span class="arr">↗</span></a>
         <a href="mailto:fralunia@gmail.com">
           <span class="ci mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
           <span class="ct"><span class="k">email</span><span class="v">fralunia@gmail.com</span></span><span class="arr">↗</span></a>
-        <a href="https://t.me/andrew_jahn" target="_blank" rel="noopener">
-          <span class="ci tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>
-          <span class="ct"><span class="k">telegram</span><span class="v">@andrew_jahn</span></span><span class="arr">↗</span></a>
-        <div class="group-label">Резюме на HH</div>
+        <div class="group-label">Резюме</div>
         <a href="https://hh.ru/resume/5bdeed14ff022ddace0039ed1f474a324b7069" target="_blank" rel="noopener">
           <span class="ci hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
-          <span class="ct"><span class="k">hh.ru</span><span class="v">Senior Software Engineer / AI Product Engineer</span></span><span class="arr">↗</span></a>
-        <a href="https://hh.ru/resume/1e752db3ff1185cefb0039ed1f62796254624b" target="_blank" rel="noopener">
-          <span class="ci hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
-          <span class="ct"><span class="k">hh.ru</span><span class="v">AI Engineer</span></span><span class="arr">↗</span></a>
-        <a href="https://hh.ru/resume/a1754faeff1185cfd50039ed1f587639585239" target="_blank" rel="noopener">
-          <span class="ci hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
-          <span class="ct"><span class="k">hh.ru</span><span class="v">Senior Ruby on Rails Developer</span></span><span class="arr">↗</span></a>
+          <span class="ct"><span class="k">hh.ru</span><span class="v">AI Product Engineer / Senior Ruby on Rails Developer</span></span><span class="arr">↗</span></a>
       </div>
     </div>` }
-
 };
 
 const tree = document.getElementById('tree');
@@ -784,160 +1014,186 @@ for (const [key, file] of Object.entries(FILES)) {
       <button class="folder" data-toggle="${id}" aria-expanded="true" aria-controls="${id}"><span class="tw">▾</span>${group}</button>
       <div class="children" id="${id}"></div>`);
   }
+  const dot = file.lang === 'Log' ? '#98C379' : (file.lang === 'Ruby' ? '#E06C75' : '#61AEEF');
   document.getElementById(id).insertAdjacentHTML('beforeend', `
-    <button class="file" data-file="${key}"><span class="dot" style="background:${dotColor(file.lang)}"></span>${file.title}</button>`);
+    <button class="file" data-open="${key}" title="${file.path}"><span class="dot" style="background:${dot}"></span>${file.title}</button>`);
 }
 
-const codeEl = document.getElementById('code');
-const codeWrap = document.querySelector('.code-wrap');
+let tabs = ['prod.log'];
+let active = 'prod.log';
+
 const tabsEl = document.getElementById('tabs');
+const codeEl = document.getElementById('code');
+const codeWrap = codeEl.parentElement;
 const mnavEl = document.getElementById('mnav');
 const statusLang = document.getElementById('statusLang');
 const statusLines = document.getElementById('statusLines');
 
-let tabs = ['инженер.rb'];
-let active = 'инженер.rb';
-
-function dotColor(lang){
-  if(lang === 'Ruby') return 'var(--kw)';
-  if(lang === 'Markdown') return 'var(--cmt)';
-  if(lang === 'YAML') return 'var(--fun)';
-  return 'var(--str)';
+for (const [key, file] of Object.entries(FILES)) {
+  const dot = file.lang === 'Log' ? '#98C379' : (file.lang === 'Ruby' ? '#E06C75' : '#61AEEF');
+  mnavEl.insertAdjacentHTML('beforeend',
+    `<button class="mfile" data-open="${key}"><span class="dot" style="background:${dot}"></span>${file.title}</button>`
+  );
 }
 
-function renderTabs(){
-  tabsEl.innerHTML = tabs.map(key => {
-    const f = FILES[key];
-    return `<div class="tab${key===active?' active':''}" data-tab="${key}">
-      <span class="dot" style="background:${dotColor(f.lang)}"></span>${f.title}
-      ${tabs.length>1?`<span class="x" data-close="${key}">×</span>`:''}
+function renderTabs() {
+  tabsEl.innerHTML = tabs.map(k => {
+    const f = FILES[k];
+    const dot = f.lang === 'Log' ? '#98C379' : '#61AEEF';
+    return `<div class="tab${k === active ? ' active' : ''}" data-tab="${k}">
+      <span class="dot" style="background:${dot}"></span>${f.title}
+      ${tabs.length > 1 ? `<span class="x" data-close="${k}">×</span>` : ''}
     </div>`;
   }).join('');
-  const selectedTab = tabsEl.querySelector('.tab.active');
-  tabsEl.scrollLeft = selectedTab.offsetLeft - tabsEl.offsetLeft;
-  mnavEl.innerHTML = Object.keys(FILES).map(key => {
-    const f = FILES[key];
-    return `<button class="mfile${key===active?' active':''}" data-mfile="${key}">
-      <span class="dot" style="background:${dotColor(f.lang)}"></span>${f.title}
-    </button>`;
-  }).join('');
-  const activeBtn = mnavEl.querySelector('.mfile.active');
-  if(activeBtn && mnavEl.clientWidth > 0){
-    const left = activeBtn.offsetLeft - (mnavEl.clientWidth - activeBtn.offsetWidth) / 2;
-    mnavEl.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
-  }
 }
 
-function renderCode(){
+function renderCode() {
   const f = FILES[active];
   codeEl.classList.remove('swap');
-  if(f.md){
-    codeEl.innerHTML = f.md;
+  if (f.md) {
     codeEl.classList.add('md');
     codeWrap.classList.add('md-wrap');
+    codeEl.innerHTML = f.md;
   } else {
     codeEl.classList.remove('md');
     codeWrap.classList.remove('md-wrap');
-    codeEl.innerHTML = f.lines.map((html,i) =>
+    codeEl.innerHTML = f.lines.map((html, i) =>
       `<div class="row${f.hl===i+1?' hl':''}"><span class="ln">${i+1}</span><span>${html || ' '}</span></div>`
     ).join('');
   }
   void codeEl.offsetWidth;
   codeEl.classList.add('swap');
-}
-
-function renderChrome(){
-  const f = FILES[active];
-  const detail = f.md ? 'просмотр' : `Строк: ${f.lines.length}`;
-  statusLang.textContent = f.lang;
-  statusLines.textContent = detail;
-  play();
-}
-
-function activate(key){
-  active = key;
-  history.replaceState(null, '', '#' + key);
   codeWrap.scrollTop = 0;
   codeWrap.scrollLeft = 0;
-  if(!tabs.includes(key)) {
-    tabs.push(key);
-    if(tabs.length > 5){
-      const firstInactive = tabs.find(t => t !== active);
-      tabs = tabs.filter(t => t !== firstInactive);
-    }
-  }
-  const selected = tree.querySelector(`[data-file="${key}"]`);
-  const folder = selected.parentElement.previousElementSibling;
-  if(folder.classList.contains('closed')) folder.click();
-  selected.scrollIntoView({block:'nearest'});
-  document.querySelectorAll('.file').forEach(el => el.classList.toggle('active', el.dataset.file === key));
+}
+
+function renderChrome() {
+  const f = FILES[active];
+  document.querySelectorAll('.file').forEach(el => el.classList.toggle('active', el.dataset.open === active));
+  document.querySelectorAll('.mfile').forEach(el => {
+    const isAct = el.dataset.open === active;
+    el.classList.toggle('active', isAct);
+    if (isAct) el.scrollIntoView({inline:'nearest', block:'nearest'});
+  });
+  statusLang.textContent = f.lang;
+  statusLines.textContent = f.md ? 'просмотр' : `Строк: ${f.lines.length}`;
+}
+
+function activate(key) {
+  if (!FILES[key]) return;
+  if (!tabs.includes(key)) tabs.push(key);
+  active = key;
+  if (location.hash !== '#' + encodeURI(key)) history.replaceState(null, '', '#' + encodeURI(key));
   renderTabs();
   renderCode();
   renderChrome();
-  if(window.matchMedia('(max-width:900px)').matches){
-    document.querySelector('.editor').scrollIntoView({block:'start', behavior:'smooth'});
-  }
+  play();
 }
 
-// mobile file nav
-mnavEl.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-mfile]');
-  if(btn) activate(btn.dataset.mfile);
-});
-
-// top write button -> contacts
-document.getElementById('writeBtn').addEventListener('click', (e) => {
-  e.preventDefault();
-  activate('связь/контакты.md');
-});
-
-// file menu
-document.querySelector('.explorer').addEventListener('click', (e) => {
-  const file = e.target.closest('.file');
-  if(file) activate(file.dataset.file);
-  const folder = e.target.closest('.folder');
-  if(folder){
-    folder.setAttribute('aria-expanded', String(!folder.classList.toggle('closed')));
-    const kids = document.getElementById(folder.dataset.toggle);
-    if(kids) kids.classList.toggle('hidden');
+document.addEventListener('click', e => {
+  const folder = e.target.closest('[data-toggle]');
+  if (folder) {
+    const box = document.getElementById(folder.dataset.toggle);
+    const closed = box.classList.toggle('hidden');
+    folder.classList.toggle('closed', closed);
+    folder.setAttribute('aria-expanded', String(!closed));
+    return;
   }
-});
-
-// tabs
-document.querySelector('.main').addEventListener('click', (e) => {
-  const link = e.target.closest('[data-open]');
-  if(link && !e.ctrlKey && !e.metaKey && !e.shiftKey){ e.preventDefault(); activate(link.dataset.open); }
-});
-
-tabsEl.addEventListener('click', (e) => {
+  const open = e.target.closest('[data-open]');
+  if (open) {
+    e.preventDefault();
+    activate(open.dataset.open);
+    return;
+  }
   const close = e.target.closest('[data-close]');
-  if(close){
+  if (close) {
+    e.stopPropagation();
     const key = close.dataset.close;
-    tabs = tabs.filter(t => t !== key);
-    if(!tabs.length) tabs = ['инженер.rb'];
-    if(active === key) active = tabs[tabs.length-1];
+    tabs = tabs.filter(k => k !== key);
+    if (!tabs.length) tabs = ['prod.log'];
+    if (active === key) active = tabs[tabs.length - 1];
     activate(active);
     return;
   }
   const tab = e.target.closest('[data-tab]');
-  if(tab) activate(tab.dataset.tab);
+  if (tab) activate(tab.dataset.tab);
 });
 
-// Scripted agent conversations. Only known commands and portfolio files can run.
 const scenes = {
- 'инженер.rb':['В Soulance OS агенты работают параллельно.','А если оба правят один документ?','Покажу, как Андрей защитил правки от перезаписи.','инженерия/архитектура.md'],
- 'market-pulse.md':['Два магазина. Один менеджер.','Как решали, когда пополнить склад?','Сверяли продажи, остатки и сроки поставки. А вот кто отвечал покупателям.','проекты/отвечатор.md'],
- 'hermes-agents.md':['Ассистент проектного бюро.','Кто разрешает менять данные?','Пользователь. Нашёл пример с номером телефона.','инженерия/llm-harness.md'],
- 'soulance-os.md':['Несколько агентов в одном проекте.','А если оба исправят один файл?','Нашёл разбор конфликта версий.','инженерия/архитектура.md'],
- 'контакты.md':['Вижу три резюме. Какое открыть?','Для Rails — третье. Для LLM — второе.','А если хочется и то и другое? Я бы начал с проектов.','проекты/hermes-agents.md'],
- 'отвечатор.md':['Покупатель не помнит артикул.','Ищем по смыслу?','Да, и по словам. Результаты объединяет RRF.','проекты/market-pulse.md'],
- 'sitekit.md':['Сайтами управляют через Kitchen.','Как агент получает доступ к контенту?','Через MCP. Ещё есть разбор работы с агентами.','инженерия/ai-native.md'],
- 'архитектура.md':['Два агента. Одна исходная версия.','Первый уже внёс изменения. А второй?','Придётся сверить правки. Старая версия не пройдёт.','проекты/soulance-os.md'],
- 'llm-harness.md':['Модель предлагает изменить контакт.','План проходит проверку Pydantic.','Последнее слово за пользователем.','проекты/hermes-agents.md'],
- 'ai-native.md':['Для начала нужны критерии приёмки.','А если документ уже изменился?','Нашёл пример с двумя агентами.','инженерия/архитектура.md'],
-  'опыт.md':['Семь лет на Rails.','Какой проект разобрать подробнее?','Посмотрим, как работали два магазина.','проекты/market-pulse.md'],
-  'компетенции.md':['Rails для сервисов, Python для ассистентов.','Как связать модель с приложением?','Вот пример из проектного бюро.','инженерия/llm-harness.md']
+  'prod.log': [
+    '[boot] 15 лет в IT · админ → разработчик → AI-архитектор',
+    '[stack] Rails + Python/FastAPI · LLM-harness, RAG, MCP, eval',
+    '[focus] агентские системы: harness / runtime / eval',
+    'инженерия/архитектура.md'
+  ],
+  'soulance-os.md': [
+    '[job] AgentRunEventJob limits_concurrency=1 per client_id',
+    '[retry] Board::Error -> wait: :polynomially_longer, attempts: 5',
+    '[after] AfterRun: no work_product -> честно marked as not submitted',
+    'инженерия/архитектура.md'
+  ],
+  'архитектура.md': [
+    '[domain] GLOSSARY.md + ast-grep: одно понятие — одно имя',
+    '[process] Ordering::PlaceOrderProcess -> services + queries под домен',
+    '[async] фон: идемпотентность, per-client lock, retry, статус',
+    'инженерия/ai-native.md'
+  ],
+  'ai-native.md': [
+    '[contract] поведение и приёмка у владельца, UI — живым компонентом',
+    '[gates] ./deploy check: easement, ast-grep, strong_migrations, betterleaks',
+    '[graph] docs-graph детерминированно + graphify query по коду',
+    'проекты/hermes-agents.md'
+  ],
+  'hermes-agents.md': [
+    '[tg->web] user opened card #418 (ООО «Вектор»), context attached',
+    '[rag] diff PDF v2 vs v3 -> clause 4.2 payment term changed 10d -> 20d',
+    '[eval] cross-project leakage check: PASS (0 facts leaked from proj #9)',
+    'инженерия/llm-harness.md'
+  ],
+  'llm-harness.md': [
+    '[layer1] fast-path 50–100 ms → иначе TurnCycle + ModuleRouter',
+    '[layer2] propose_plan → Pydantic extra="forbid" → права и scope',
+    '[layer3] PendingOutbox put_if_absent → подтверждение → запись',
+    'проекты/market-pulse.md'
+  ],
+  'market-pulse.md': [
+    '[ads] migrated /adv/v0/bids -> /api/advert/v1/bids + throttled 429',
+    '[ml] CatBoost daily recommendations: bid, warehouse, profit_forecast',
+    '[ops] WB + Ozon run in one UI by a single manager',
+    'проекты/отвечатор.md'
+  ],
+  'отвечатор.md': [
+    '[query] "подойдёт на старую белую крышку XZ-40?"',
+    '[search] FTS ru_unaccent + pg_trgm + pgvector -> RRF (k=60)',
+    '[filter] neg_ids applied -> top-5 snippets in single PG query',
+    'проекты/sitekit.md'
+  ],
+  'sitekit.md': [
+    '[mcp] agent fetched topic brief from kitchen/ (Rails 8, Ruby 4.0.7)',
+    '[preview] Astro static build verified on staging without demo tails',
+    '[gate] prod deploy runs only on explicit human confirmation',
+    'опыт/опыт.md'
+  ],
+  'опыт.md': [
+    '[2012-18] Unix/Zabbix on ПМЭФ & ЕГЭ -> habit: monitoring & rollback first',
+    '[2019-23] ЦЭКИ -> GeekBrains -> Wavix (monolith split into ~10 services)',
+    '[2023-26] Soulance OS, Hermes, Market Pulse, Sitekit, Пятачок, tg-radar',
+    'опыт/компетенции.md'
+  ],
+  'компетенции.md': [
+    '[core] Ruby 4 / Rails 5–8, PostgreSQL (pgvector, pg_trgm), Solid Queue',
+    '[ai] Python/FastAPI LLM-harness, MCP, LiteLLM/OpenRouter, evals',
+    '[format] remote · Senior / Lead / Founding · EN B2',
+    'связь/контакты.md'
+  ],
+  'контакты.md': [
+    '[tg] @andrew_jahn — fastest way to reach out',
+    '[git] github.com/Andrew-Jahn',
+    '[status] open to remote product engineering roles',
+    'prod.log'
+  ]
 };
+
 const terminal = document.getElementById('terminal');
 const toggle = document.getElementById('toggle');
 const log = document.getElementById('log');
@@ -967,33 +1223,33 @@ function resetLog(title){
 
 function play(cat = false){
   const file = FILES[active].title;
-  resetLog(cat ? 'cat' : 'inspect ' + file);
+  resetLog(cat ? 'cat' : 'tail -f ' + file);
   if(terminal.hidden) return;
-  const [first, second, third, next] = scenes[file];
+  const [first, second, third, next] = scenes[file] || scenes['prod.log'];
   const lines = cat
-    ? ['Кто занял клавиатуру?', ' /\\_/\\\n( o.o )\n > ^ <', 'Назначен главным по мышке.']
+    ? ['Кто занял клавиатуру?', ' /\\_/\\\n( o.o )\n > ^ <', 'Назначен главным по ревью.']
     : [first, second, third];
-  const names = ['@scout', '@arch', '@review'];
-  let index = 0, pos = 0, delay = 5, entry, text;
+  const tags = cat ? ['@cat', '@cat', '@cat'] : ['01', '02', '03'];
+  let index = 0, pos = 0, delay = 4, entry, text;
   function step(){
     if(paused || (!reducedMotion.matches && delay-- > 0)) return;
     if(pos === 0){
       entry = document.createElement('article');
       entry.className = 'typing';
       const name = document.createElement('b');
-      name.textContent = names[index];
+      name.textContent = tags[index];
       text = document.createTextNode('');
       entry.append(name, text);
       log.append(entry);
     }
     const line = lines[index];
-    pos += reducedMotion.matches ? line.length : 1;
+    pos += reducedMotion.matches ? line.length : 2;
     text.data = line.slice(0, pos);
     if(pos < line.length) return;
     entry.className = '';
     index++;
     pos = 0;
-    delay = 12;
+    delay = 10;
     if(index === lines.length){
       clearInterval(timer);
       pause.disabled = true;
@@ -1004,7 +1260,7 @@ function play(cat = false){
     lines.forEach(step);
   } else {
     pause.disabled = false;
-    timer = setInterval(step, 32);
+    timer = setInterval(step, 26);
   }
 }
 
@@ -1026,14 +1282,14 @@ const actions = {
   }],
   ls: ['Все файлы', () => listFiles(false)],
   projects: ['Проекты', () => listFiles(true)],
-  random: ['Случайный проект', () => {
-    const keys = Object.keys(FILES).filter(k => k.startsWith('проекты/') && k !== active);
+  random: ['Случайный кейс', () => {
+    const keys = Object.keys(FILES).filter(k => (k.startsWith('проекты/') || k.startsWith('инженерия/')) && k !== active);
     activate(keys[Math.floor(Math.random()*keys.length)]);
   }],
-  profile: ['Профиль', () => activate('инженер.rb')],
+  start: ['Стартовый лог', () => activate('prod.log')],
   contacts: ['Контакты', () => activate('связь/контакты.md')],
-  cat: ['Позвать ревьюера', () => play(true)],
-  replay: ['Повторить диалог', () => play()]
+  cat: ['Позвать кота-ревьюера', () => play(true)],
+  replay: ['Повторить лог', () => play()]
 };
 for(const [cmd,[label,run]] of Object.entries(actions)){
   const button = document.createElement('button');
@@ -1069,14 +1325,14 @@ toggle.onclick = () => {
   if(mobile) terminal.scrollIntoView();
 };
 
-
 function openLocation(){
   const key = Object.keys(FILES).find(k => encodeURI(k) === location.hash.slice(1));
-  if(key || active !== 'инженер.rb') return activate(key || 'инженер.rb');
-  tree.querySelector(".file").classList.add("active");
+  if(key || active !== 'prod.log') return activate(key || 'prod.log');
+  tree.querySelector('.file').classList.add('active');
   renderTabs();
   renderCode();
   renderChrome();
+  play();
 }
 window.addEventListener('hashchange', openLocation);
 openLocation();
